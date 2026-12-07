@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.rtl.min.css">
+    <link rel="icon" href="assets/pic/patoo-logo-header.webp" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        integrity="sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Pet World</title>
+</head>
+
+<body>
+
+    <!------------ Chat Box ----------->
+    <div id="chatBox" class="chat-box shadow rounded p-3 d-none">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <p class="mb-1 fw-bold"><i class="fas fa-headset me-1"></i> چت پشتیبانی: </p>
+                <p class="mb-1">سؤالی دارید؟ تیم فنی ما آماده پاسخگویی به شماست.</p>
+            </div>
+            <button class="btn-close btn-close-white ms-2" aria-label="Close" onclick="closeChatBox()"></button>
+        </div>
+    </div>
+
+    <!------------------- Chat box mobile ----------------->
+    <div id="chatIcon" class="chat-icon d-none">
+        <i class="fa fa-commenting"></i>
+    </div>
+
+
+    <!--------------- Navbar --------------->
+    <nav class="navbar navbar-expand-lg navv">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="d-flex pet">
+                <a href="index.html"><img class="img" src="assets/pic/patoo-logo-header.webp" alt="pet world"></a>
+                <a class="navbar-brand m-4 nv" href="index.html">دنیایی برای پت ها</a>
+            </div>
+            <div class="search-icons">
+                <div class="input-group inpt">
+                    <input class="form-control" id="inpt" type="text" placeholder="به دنبال چه چیزی هستید؟">
+                    <button class="btn btn-light batn" id="btn"><i class="bi bi-search"></i></button>
+                </div>
+                <div id="homeSearchSuggestions" class="home-search-suggestions" role="listbox" hidden></div>
+                <div class="d-flex">
+                    <a href="pages/login.html" class="icons"><i class="bi bi-person-fill"></i></a>
+                    <a href="#" class="icons"><i class="bi bi-cart3"></i></a>
+                </div>
+            </div>
+            <img src="assets/pic/moon_fill.png" alt="dark-mood" class="dark_mood" id="moons" onclick="change_theme()">
+        </div>
+    </nav>
+    <!------------ Offcanvas  ------------>
+    <div class="offcanvas offcanvas-start" id="offcanvasNavbar">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">منو</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link text-black" href="index.html"><i style="font-size:24px"
+                            class="fa">&#xf015;</i>صفحه اصلی</a></li>
+                <li class="nav-item"><a class="nav-link text-black" href="pages/doctor.html"><i style="font-size:24px"
+                            class="fa">&#xf0f0;</i>دکتر ها</a></li>
+                <li class="nav-item"><a class="nav-link text-black" href="pages/services.html"><i style="font-size:24px"
+                            class="fa">&#xf233;</i>خدمات</a></li>
+                <li class="nav-item"><a class="nav-link text-black" href="pages/shop.html"><i style="font-size:24px"
+                            class="fa">&#xf290;</i>فروشگاه</a></li>
+            </ul>
+
+        </div>
+        <div class="offcanvas-body">
+            <h3 class="text-black"> <i class="bi bi-headset"></i>چت پشتیبانی</h3>
+            <div class="position-relative">
+                <input class="form-control" type="text" name="" id="" placeholder="ارتباط با پشتیبان...">
+                <button class="btn position-absolute end-0 iii"><i class="bi bi-send"></i>ارسال</button>
+            </div>
+
+            <div class="mt-5 d-flex justify-content-around">
+                <h3 class="ii d-block bi bi-telegram text-primary"></h3>
+                <h3 class="ii d-block bi bi-instagram text-danger"></h3>
+                <h3 class="ii d-block bi bi-whatsapp text-success"></h3>
+            </div>
+        </div>
+        <img src="assets/pic/moon_fill.png" alt="dark-mood" class="dark_mood-cn" id="moon" onclick="change_theme()">
+    </div>
+
+    <!-- ------------------------------menu desktop------------------- -->
+    <div class="menu_desktop">
+        <div>
+            <ul class="d-flex justify-content-around list-unstyled">
+                <li><a class="menu_a" href="index.html">صفحه اصلی</a></li>
+                <li><a class="menu_a" href="pages/doctor.html">دکتر ها</a></li>
+                <li><a class="menu_a" href="pages/services.html">خدمات</a></li>
+                <li><a class="menu_a" href="pages/shop.html">فروشگاه</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!--------------------------- Slider ----------------------------->
+    <div id="slider">
+        <img id="slider-img" src="assets/pic/slider1.jpeg" alt="اسلایدر">
+        <div class="slider-buttons">
+            <button onclick="prev()">&#10094;</button>
+            <button onclick="next()">&#10095;</button>
+        </div>
+    </div>
+
+    <!-- ----------------------------------------------------------------- -->
+
+
+    <!------------- Cards ------------>
+    <div class="container">
+        <div class="d1">
+            <div class="d2">
+                <div class="d3">
+                    <div class="imgd3">
+                        <img src="assets/pic/Our-Mission.jpg" alt="Our Mission">
+                    </div>
+                    <div class="content">
+                        <h5>ماموریت ما</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="d2">
+                <div class="d3">
+                    <div class="imgd3">
+                        <img src="assets/pic/Our-Doctors.jpg" alt="Our Doctors">
+                    </div>
+                    <div class="content">
+                        <h5>دکتر ها</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="d2">
+                <div class="d3">
+                    <div class="imgd3">
+                        <img src="assets/pic/Careers.jpg" alt="Careers">
+                    </div>
+                    <div class="content">
+                        <h5>فروشگاه</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="d2">
+                <div class="d3">
+                    <div class="imgd3">
+                        <img src="assets/pic/Surgery1.jpg" alt="surgery">
+                    </div>
+                    <div class="content">
+                        <h5>عمل های جراحی</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- -----------------دسته بندی خرید------------------- -->
+    <div class="container py-4">
+        <div class="d-flex" style="color: purple;">
+            <i style="font-size:24px;" class="fa pe-2">&#xf1b0;</i>
+            <h5 class="fw-bold mb-3 text-start">امروز برای کدام حیوان خرید می‌کنید؟</h5>
+        </div>
+
+        <div class="d-flex overflow-auto gap-3 pb-2">
+            <a href="pages/shop.html" class="text-center category-link">
+                <div class="circle-placeholder"><img class="img_buy" src="assets/pic/happo.avif" alt="سگ"></div>
+                <small class="d-block my-2">سگ</small>
+            </a>
+            <a href="pages/shop.html" class="text-center category-link">
+                <div class="circle-placeholder"><img class="img_buy" src="assets/pic/pishi.avif" alt="گربه"></div>
+                <small class="d-block mt-2">گربه</small>
+            </a>
+            <a href="pages/shop.html" class="text-center category-link">
+                <div class="circle-placeholder"><img class="img_buy" src="assets/pic/asb.avif" alt="اسب"></div>
+                <small class="d-block mt-2">اسب</small>
+            </a>
+            <a href="pages/shop.html" class="text-center category-link">
+                <div class="circle-placeholder"><img class="img_buy" src="assets/pic/parande.avif" alt="پرنده">
+                </div>
+                <small class="d-block mt-2">پرنده</small>
+            </a>
+            <a href="pages/shop.html" class="text-center category-link">
+                <div class="circle-placeholder"><img class="img_buy" src="assets/pic/morgh.avif" alt="مرغ"></div>
+                <small class="d-block mt-2">مرغ</small>
+            </a>
+            <a href="pages/shop.html" class="text-center category-link">
+                <div class="circle-placeholder"><img class="img_buy" src="assets/pic/wild life.avif" alt="حیات وحش">
+                </div>
+                <small class="d-block mt-2">حیات وحش</small>
+            </a>
+            <a href="pages/shop.html" class="text-center category-link">
+                <div class="circle-placeholder"><img class="img_buy" src="assets/pic/parrot.avif" alt="طوطیسانان">
+                </div>
+                <small class="d-block mt-2">طوطیسانان</small>
+            </a>
+            <a href="pages/shop.html" class="text-center category-link">
+                <div class="circle-placeholder"><img class="img_buy" src="assets/pic/small.avif" alt="ریز جثه ها">
+                </div>
+                <small class="d-block mt-2">ریز جثه ها</small>
+            </a>
+            <a href="pages/shop.html" class="text-center category-link">
+                <div class="circle-placeholder"><img class="img_buy" src="assets/pic/farm.avif" alt="حیوانات مزرعه">
+                </div>
+                <small class="d-block mt-2">حیوانات مزرعه</small>
+            </a>
+            <a href="pages/shop.html" class="text-center category-link">
+                <div class="circle-placeholder"><img class="img_buy" src="assets/pic/reptile.avif" alt="خزندگان">
+                </div>
+                <small class="d-block mt-2">خزندگان</small>
+            </a>
+            <a href="pages/shop.html" class="text-center category-link">
+                <div class="circle-placeholder"><img class="img_buy" src="assets/pic/fish.avif" alt="ماهی ها"></div>
+                <small class="d-block mt-2">ماهی ها</small>
+            </a>
+        </div>
+    </div>
+    <!-- -------ساعات کاری-------- -->
+    <div class="container mt-2 p-4 asli">
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-5 rounded shadow-lg me-2 mb-5 mb-sm-0 mt-4">
+                <h5 class="text-center mt-4">ساعات کاری:</h5>
+                <table class="table table-bordered mt-5">
+                    <thead>
+                        <tr>
+                            <th>روز</th>
+                            <th>ساعات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>شنبه</td>
+                            <td>۹:۰۰ - ۱۸:۰۰</td>
+                        </tr>
+                        <tr>
+                            <td>یک‌شنبه</td>
+                            <td>۹:۰۰ - ۱۸:۰۰</td>
+                        </tr>
+                        <tr>
+                            <td>دوشنبه</td>
+                            <td>۹:۰۰ - ۱۸:۰۰</td>
+                        </tr>
+                        <tr>
+                            <td>سه‌شنبه</td>
+                            <td>۹:۰۰ - ۱۸:۰۰</td>
+                        </tr>
+                        <tr>
+                            <td>چهارشنبه</td>
+                            <td>۹:۰۰ - ۱۸:۰۰</td>
+                        </tr>
+                        <tr>
+                            <td>پنج‌شنبه</td>
+                            <td>۹:۰۰ - ۱۹:۰۰</td>
+                        </tr>
+                        <tr>
+                            <td>جمعه</td>
+                            <td>تعطیل</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-5 p-4 rounded shadow-lg mt-4">
+                <h5 class="text-center">نحوه رزرو وقت:</h5>
+                <div class="mt-4">
+                    <h6>رزرو آنلاین:</h6>
+                    <form action="#" method="POST">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">نام و نام خانوادگی</label>
+                            <input type="text" class="form-control" id="name"
+                                placeholder="نام و نام خانوادگی خود را وارد کنید" required
+                                onkeydown="check_name(event)">
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">شماره تلفن همراه</label>
+                            <input type="tel" class="form-control" id="phone" placeholder="شماره تلفن خود را وارد کنید"
+                                required onkeydown="check_num(event)">
+                        </div>
+                        <div class="mb-3">
+                            <label for="date" class="form-label">تاریخ و ساعت رزرو</label>
+                            <input type="datetime-local" class="form-control" id="date" required>
+                        </div>
+                        <button type="submit" class="btn btn-purple w-100">رزرو آنلاین</button>
+                    </form>
+                </div>
+
+                <div class="mt-4">
+                    <h6>رزرو تلفنی:</h6>
+                    <p>برای رزرو تلفنی، می‌توانید با شماره <strong>۱-۸۰۰-۶۷۲-۴۳۹۹</strong> تماس بگیرید.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--------------------- بخشی از خدمات ما --------------------------->
+    <div class="container rounded-container mt-3">
+        <h4 class="text-center mb-4">بخشی از خدمات ما</h4>
+        <div class="row justify-content-between mb-3">
+            <div class="col-md-4 col-sm-6 d-flex justify-content-center mb-2">
+                <a href="pages/services.html" class="text-decoration-none">
+                    <div class="service-box">
+                        <div class="service-img">
+                            <img class="dent w-100" src="assets/pic/Dental-Care1.jpg" alt="دندانپزشکی">
+                        </div>
+                        <div class="service-title">دندانپزشکی</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4 col-sm-6 d-flex justify-content-center mb-2">
+                <a href="pages/services.html" class="text-decoration-none">
+                    <div class="service-box">
+                        <div class="service-img">
+                            <img class="dent w-100" src="assets/pic/Exotics1.jpg" alt="گیاهان و حیوانات">
+                        </div>
+                        <div class="service-title">گیاهان و حیوانات</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-sm-6 d-flex justify-content-center mb-2">
+                <a href="pages/services.html" class="text-decoration-none">
+                    <div class="service-box">
+                        <div class="service-img">
+                            <img class="dent w-100" src="assets/pic/In-Clinic-Diagnostics1.jpg" alt="آزمایشگاه">
+                        </div>
+                        <div class="service-title">آزمایشگاه</div>
+                    </div>
+                </a>
+            </div>
+
+
+            <div class="col-md-4 col-sm-6 d-flex justify-content-center mb-2">
+                <a href="pages/services.html" class="text-decoration-none">
+                    <div class="service-box">
+                        <div class="service-img">
+                            <img class="dent w-100" src="assets/pic/tiger1.jpg" alt="حیوانات عظیم الجثه">
+                        </div>
+                        <div class="service-title">حیوانات عظیم الجثه</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4 col-sm-6 d-flex justify-content-center mb-2">
+                <a href="pages/services.html" class="text-decoration-none">
+                    <div class="service-box">
+                        <div class="service-img">
+                            <img class="dent w-100" src="assets/pic/hand-verband.jpg" alt="انواع عمل‌ها">
+                        </div>
+                        <div class="service-title">انواع عمل‌ها</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4 col-sm-6 d-flex justify-content-center mb-2">
+                <a href="pages/services.html" class="text-decoration-none">
+                    <div class="service-box">
+                        <div class="service-img">
+                            <img class="dent w-100" src="assets/pic/Wellness1.jpg" alt="سلامت و پیشگیری">
+                        </div>
+                        <div class="service-title">سلامت و پیشگیری</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!---------------------- تبلیغ فروشگاه ------------------->
+    <div class="container mt-4">
+        <div class="d-flex egg">
+            <i class="bi bi-egg-fried mt-1 me-2 fs-5"></i>
+            <h4>محبوب ترین غذا ها </h4>
+        </div>
+        <div class="d-flex mt-2 box">
+            <div class="d_food_img text-center">
+                <img src="assets/pic/dog_food.avif" alt="غذای سگ ها" class="food_img">
+                <p class="mt-2 txt_food">غذای سگ ها</p>
+            </div>
+            <div class="d_food_img text-center">
+                <img src="assets/pic/cat_food.avif" alt="غذای گربه ها" class="food_img">
+                <p class="mt-2 txt_food">غذای گربه ها</p>
+            </div>
+            <div class="d_food_img text-center">
+                <img src="assets/pic/dog_treat.avif" alt="تشویقی سگ ها" class="food_img">
+                <p class="mt-2 txt_food">تشویقی سگ ها</p>
+            </div>
+            <div class="d_food_img text-center">
+                <img src="assets/pic/cat_litter.avif" alt="خاک گربه ها" class="food_img">
+                <p class="mt-2 txt_food">خاک گربه ها</p>
+            </div>
+            <div class="d_food_img text-center">
+                <img src="assets/pic/toy.avif" alt="اسباب بازی" class="food_img">
+                <p class="mt-2 txt_food">انواع اسباب بازی ها</p>
+            </div>
+            <div class="d_food_img text-center">
+                <img src="assets/pic/leash.png" alt="قلاده" class="food_img">
+                <p class="mt-2 txt_food">انواع قلاده ها</p>
+            </div>
+        </div>
+        <div class="btn_shop">
+            <a href="pages/shop.html" class="btn btn-purple fw-bold">برای بازدید از فروشگاه کلیک کنید</a>
+        </div>
+
+    </div>
+
+    <!-- ------------------------------------ اکانت پت --------------------------------------- -->
+
+    <div class="pet_account container rounded-3 my-3">
+
+        <div class="account_wrapper">
+            <div class="account_1">
+                <div class="d-flex">
+                    <img src="assets/pic/pet_icon.png" class="icon_pic me-2" alt="Icon">
+                    <h2 class="pt-3">اکانت کاربری پت شما:</h2>
+                </div>
+                <p>۱- یک اکانت مخصوص پت خود بسازید.</p>
+                <p>۲- به صورت روزانه علاعم پت خود را وارد کنید.</p>
+                <p>۳- دکتر های متخصص ما به صورت هفتگی علائم پت شما را چک میکنند و توصیه های مناسب او را به شما ارائه
+                    میدهند.</p>
+                <a href="pages/login.html" class="btn btn-purple1 fw-bold">برای ساخت اکانت کاربری کلیک کنید</a>
+            </div>
+            <div class="account_2"></div>
+        </div>
+    </div>
+
+    <!-- ------------------------------- نظرات-------------------------- -->
+
+    <div class="comments">
+        <div id="commentCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <h3 class="mb-5 text-light comment_h3">چیزی که کاربران ما راجع به ما میگویند</h3>
+
+                <div class="carousel-item active">
+                    <p class="comment-text">"من عاشق کلینیک شما هستم و به نظر می‌رسه گربه‌ی ناز و
+                        استرسی‌مون،هم همین حس رو داره! برخلاف همیشه خیلی آروم بود . ممنون از
+                        دکتر تارا و همه‌ی اعضای تیم!"</p>
+                </div>
+
+                <div class="carousel-item">
+                    <p class="comment-text">کل پرسنل فوق‌العاده‌ان. مراقبتی که هر کدوم از پت‌هام
+                        دریافت می‌کنن خیلی شخصیه و با دقت انجام میشه. خیلی حس خوبیه که وقتی وارد می‌شی، همه اسم تو و
+                        پت‌تو می‌دونن.!</p>
+                </div>
+
+                <div class="carousel-item">
+                    <p class="comment-text">سگم همیشه از رفتن به دامپزشکی می‌ترسید ولی بعد از تجربه‌مون در این
+                        کلینیک،
+                        کاملاً عوض شد! با آرامش کامل معاینه شد. واقعاً حس می‌کنم اینجا
+                        براش مثل خونه‌ست.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!------------------------------------ بنر ---------------------------------------->
+    <div class="footer-help text-white text-center py-3 ps-5 my-2 rounded-4 banner">
+        <div class="row">
+            <div class="col-6 col-md-3 mb-2 px-3">
+                کارشناسان ما به‌صورت ۲۴ ساعته در دسترس هستند:
+            </div>
+            <div class="col-6 col-md-3 px-3 my-3">
+                <i class="fa fa-phone"></i> ۱-۸۰۰-۶۷۲-۴۳۹۹
+            </div>
+            <div class="col-6 col-md-3 m-auto px-3">
+                <i class="fa fa-comments"></i> گفت‌وگوی آنلاین
+            </div>
+            <div class="col-6 col-md-3 mb-2 m-auto">
+                <a href="#top" class="btn btn-light text-purple font-weight-bold rounded-pill me-sm-5 px-3">
+                    <i class="fa fa-arrow-up"></i> بازگشت به بالا
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!---------------------------------- فوتر ----------------------------->
+    <footer class="text-white pt-5 mb-1">
+        <div class="container">
+
+            <div class="row text-center text-md-start d-flex flex-wrap w-100 m-0 p-0">
+
+                <div class="d-flex flex-wrap col-12 col-md-6">
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <a href="pages/about.html" class="footer-link">
+                            <h5 class="fw-bold about">درباره ما</h5>
+                        </a>
+                        <ul class="list-unstyled">
+                            <li><a href="pages/about.html#company" class="footer-link">اطلاعات شرکت</a></li>
+                            <li><a href="pages/about.html#careers" class="footer-link">فرصت‌های شغلی</a></li>
+                            <li><a href="pages/about.html#cooperation" class="footer-link">همکاری با ما</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <a href="pages/services.html" class="footer-link">
+                            <h5 class="fw-bold about">خدمات</h5>
+                        </a>
+                        <ul class="list-unstyled">
+                            <li><a href="pages/services.html#faq" class="footer-link">پرسش‌های متداول</a></li>
+                            <li><a href="pages/services.html#seller" class="footer-link">فروش در پت‌شاپ</a></li>
+                            <li><a href="pages/services.html#gift" class="footer-link">کارت هدیه</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+
+                <div class="d-flex flex-wrap col-12 col-md-6">
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <h5 class="fw-bold about">اپلیکیشن ما</h5>
+                        <div class="app">
+                            <img src="assets/pic/apple-store-badge.jpg" alt="App Store"
+                                class="img-fluid mb-2 rounded shadow-sm">
+                            <img src="assets/pic/google_play_web_generic.png" alt="Google Play"
+                                class="img-fluid rounded shadow-sm">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <h5 class="fw-bold about">ما را دنبال کنید</h5>
+                        <div class="d-flex justify-content-center justify-content-md-start gap-2 mt-2">
+                            <img src="assets/pic/facebook_.png" alt="Facebook" class="social-icon">
+                            <img src="assets/pic/whatsapp.png" alt="YouTube" class="social-icon">
+                            <img src="assets/pic/instagram.png" alt="Instagram" class="social-icon">
+                            <img src="assets/pic/telegram (1).png" alt="TikTok" class="social-icon">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-light">
+            <div class="row text-center">
+                <div class="col pb-2">
+                    <small class="about">© تمامی حقوق برای پت‌شاپ محفوظ است - ۱۴۰۴</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- ------------------------------------------------------------------------------------ -->
+
+
+
+
+    <script src="index.js"></script>
+    <script>
+        (() => {
+            const products = [
+                { name: "غذای خشک", image: "assets/pic/dry_food.avif" },
+                { name: "غذای خیس", image: "assets/pic/wet_food.avif" },
+                { name: "غذاهای تازه و مکمل‌ها", image: "assets/pic/fresh_food.avif" },
+                { name: "خشک شده", image: "assets/pic/dehydrared.avif" },
+                { name: "خاک گربه", image: "assets/pic/khak.avif" },
+                { name: "تشویقی", image: "assets/pic/tashvighi.avif" },
+                { name: "کیت های آکواریوم", image: "assets/pic/aquarioum.avif" },
+                { name: "غذا ها", image: "assets/pic/fish_food.avif" },
+                { name: "دکوری ها", image: "assets/pic/decor.avif" },
+                { name: "فیلتر ها", image: "assets/pic/filters.avif" }
+            ];
+            const input = document.getElementById("inpt");
+            const button = document.getElementById("btn");
+            const box = document.getElementById("homeSearchSuggestions");
+            if (!input || !button || !box) return;
+            const normalize = value => (value || "").toLocaleLowerCase("fa").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\s+/g, " ").trim();
+            function goToShop(term) { window.location.href = "pages/shop.html?q=" + encodeURIComponent(term); }
+            function renderSuggestions() {
+                const q = normalize(input.value);
+                box.innerHTML = "";
+                if (!q) { box.hidden = true; return; }
+                const matches = products.filter(product => normalize(product.name).includes(q)).slice(0, 5);
+                if (!matches.length) {
+                    const empty = document.createElement("div");
+                    empty.className = "home-search-empty";
+                    empty.textContent = "محصولی پیدا نشد؛ جست‌وجو در فروشگاه";
+                    empty.addEventListener("click", () => goToShop(input.value.trim()));
+                    box.appendChild(empty);
+                } else {
+                    matches.forEach(product => {
+                        const item = document.createElement("button");
+                        item.type = "button";
+                        item.className = "home-search-option";
+                        item.setAttribute("role", "option");
+                        const image = document.createElement("img");
+                        image.className = "home-search-option-image";
+                        image.src = product.image;
+                        image.alt = "";
+                        image.loading = "lazy";
+                        const label = document.createElement("span");
+                        label.textContent = product.name;
+                        item.append(image, label);
+                        item.addEventListener("click", () => goToShop(product.name));
+                        box.appendChild(item);
+                    });
+                }
+                box.hidden = false;
+            }
+            input.addEventListener("input", renderSuggestions);
+            input.addEventListener("focus", renderSuggestions);
+            input.addEventListener("keydown", event => { if (event.key === "Enter" && input.value.trim()) { event.preventDefault(); goToShop(input.value.trim()); } if (event.key === "Escape") box.hidden = true; });
+            button.addEventListener("click", event => { event.preventDefault(); if (input.value.trim()) goToShop(input.value.trim()); else input.focus(); });
+            document.addEventListener("click", event => { if (!event.target.closest(".search-icons")) box.hidden = true; });
+        })();
+    </script>
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
