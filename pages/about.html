@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>درباره ما | Pet World</title>
+
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="../bootstrap/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="about.css">
+    <link rel="icon" href="../assets/pic/patoo-logo-header.webp" type="image/x-icon">
+</head>
+
+<body id="top">
+
+    <!-- هدر اصلی -->
+    <nav class="navbar navbar-expand-lg navv">
+        <div class="container">
+
+            <button class="navbar-toggler" data-bs-target="#offcanvasNavbar" data-bs-toggle="offcanvas" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="d-flex pet">
+                <a href="../index.html">
+                    <img alt="Pet World" class="img" src="../assets/pic/patoo-logo-header.webp">
+                </a>
+                <a class="navbar-brand m-4 nv" href="../index.html">دنیایی برای پت ها</a>
+            </div>
+
+            <div class="search-icons">
+                <div class="input-group inpt">
+                    <input class="form-control" id="inpt" placeholder="به دنبال چه چیزی هستید؟" type="text">
+                    <button class="btn btn-light batn" id="btn">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+
+                <div class="home-search-suggestions" hidden id="homeSearchSuggestions" role="listbox"></div>
+
+                <div class="d-flex">
+                    <a class="icons" href="login.html">
+                        <i class="bi bi-person-fill"></i>
+                    </a>
+                    <a class="icons" href="shop.html">
+                        <i class="bi bi-cart3"></i>
+                    </a>
+                </div>
+            </div>
+
+            <img alt="تغییر تم" class="dark_mood" id="moons" onclick="change_theme()" src="../assets/pic/moon_fill.png">
+        </div>
+    </nav>
+
+    <!-- منوی موبایل -->
+    <div class="offcanvas offcanvas-start" id="offcanvasNavbar">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">منو</h5>
+            <button class="btn-close" data-bs-dismiss="offcanvas" type="button"></button>
+        </div>
+
+        <div class="offcanvas-body">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link text-black" href="../index.html">
+                        <i class="fa"></i> صفحه اصلی
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-black" href="doctor.html">
+                        <i class="fa"></i> دکترها
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-black" href="services.html">
+                        <i class="fa"></i> خدمات
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-black" href="shop.html">
+                        <i class="fa"></i> فروشگاه
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+        <div class="offcanvas-body">
+            <h3 class="text-black">
+                <i class="bi bi-headset"></i> چت پشتیبانی
+            </h3>
+            <div class="position-relative">
+                <input class="form-control" placeholder="ارتباط با پشتیبان..." type="text">
+                <button class="btn position-absolute end-0 iii">
+                    <i class="bi bi-send"></i> ارسال
+                </button>
+            </div>
+
+            <div class="mt-5 d-flex justify-content-around">
+                <h3 class="ii bi bi-telegram text-primary"></h3>
+                <h3 class="ii bi bi-instagram text-danger"></h3>
+                <h3 class="ii bi bi-whatsapp text-success"></h3>
+            </div>
+        </div>
+
+        <img alt="تغییر تم" class="dark_mood-cn" id="moon" onclick="change_theme()" src="../assets/pic/moon_fill.png">
+    </div>
+
+    <!-- منوی دسکتاپ -->
+    <div class="menu_desktop">
+        <div>
+            <ul class="d-flex justify-content-around list-unstyled">
+                <li><a class="menu_a" href="../index.html">صفحه اصلی</a></li>
+                <li><a class="menu_a" href="doctor.html">دکترها</a></li>
+                <li><a class="menu_a" href="services.html">خدمات</a></li>
+                <li><a class="menu_a" href="shop.html">فروشگاه</a></li>
+
+            </ul>
+        </div>
+    </div>
+
+    <main class="about-page">
+
+      
+<!-- بنر معرفی -->
+<section class="about-hero">
+    <img
+        src="../assets/pic/aboutus.png"
+        alt="معرفی مجموعه پت ورلد و خدمات آن"
+        class="about-hero-img"
+    >
+
+    <div class="about-hero-content">
+        <span class="about-hero-label">
+            <i class="bi bi-heart-fill"></i>
+            به دنیای پت ورلد خوش آمدید
+        </span>
+
+        <h1>
+            دنیای ما،
+            <span>دنیای مهربانی</span>
+            با حیوانات
+        </h1>
+
+        <p>
+            ما در پت ورلد تلاش می‌کنیم با عشق، آگاهی و خدمات تخصصی،
+            زندگی بهتری برای حیوانات خانگی و صاحبانشان بسازیم.
+        </p>
+
+        <div class="about-hero-buttons">
+            <a href="#careers" class="about-hero-btn primary">
+                فرصت‌های شغلی
+                <i class="bi bi-arrow-left"></i>
+            </a>
+
+            <a href="#cooperation" class="about-hero-btn secondary">
+                همکاری با ما
+                <i class="fa-solid fa-handshake"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+        <!-- معرفی مجموعه -->
+        <section class="about-section" id="company">
+            <div class="about-section-title">
+                <span>آشنایی با ما</span>
+                <h2>Pet World چه کاری انجام می‌دهد؟</h2>
+            </div>
+
+            <div class="about-company">
+                <div class="company-icon">
+                    <i class="bi bi-house-heart-fill"></i>
+                </div>
+
+                <div>
+                    <h3>همراه همیشگی شما و حیوانات خانگی‌تان</h3>
+                    <p>
+                        پت‌ورلد با هدف فراهم کردن تجربه‌ای بهتر برای صاحبان
+                        حیوانات خانگی طراحی شده است. ما تلاش می‌کنیم فضایی
+                        فراهم کنیم تا بتوانید با خیال راحت با خدمات مراقبتی،
+                        محصولات مورد نیاز و اطلاعات مفید برای نگهداری از
+                        حیوانات خانگی آشنا شوید.
+                    </p>
+                    <p>
+                        باور ما این است که حیوانات خانگی فقط یک همراه نیستند؛
+                        آن‌ها اعضای دوست‌داشتنی خانواده ما هستند و شایسته
+                        بهترین مراقبت‌اند.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- اطلاعات شرکت -->
+        <section class="about-section">
+            <div class="about-section-title">
+                <span>اطلاعات شرکت</span>
+                <h2>بیشتر درباره مجموعه ما</h2>
+                <p>با هدف‌ها و ارزش‌های پت‌ورلد آشنا شوید.</p>
+            </div>
+
+            <div class="about-cards">
+                <article class="about-card">
+                    <div class="about-card-icon">
+                        <i class="bi bi-bullseye"></i>
+                    </div>
+                    <h3>هدف ما</h3>
+                    <p>
+                        فراهم کردن دسترسی آسان‌تر به محصولات و خدمات مورد
+                        نیاز حیوانات خانگی و کمک به نگهداری بهتر از آن‌ها.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <div class="about-card-icon">
+                        <i class="bi bi-heart"></i>
+                    </div>
+                    <h3>ارزش‌های ما</h3>
+                    <p>
+                        توجه به سلامت حیوانات، مسئولیت‌پذیری، احترام به
+                        مشتریان و تلاش برای ارائه تجربه‌ای دلنشین.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <div class="about-card-icon">
+                        <i class="bi bi-stars"></i>
+                    </div>
+                    <h3>چشم‌انداز ما</h3>
+                    <p>
+                        ساخت فضایی قابل اعتماد برای تمام کسانی که حیوانات
+                        خانگی را دوست دارند و به سلامت آن‌ها اهمیت می‌دهند.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- فرصت‌های شغلی -->
+        <section class="about-section" id="careers">
+            <div class="about-feature">
+                <div class="feature-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+                <div class="feature-content">
+                    <span class="feature-label">فرصت‌های شغلی</span>
+                    <h2>به خانواده پت‌ورلد بپیوندید</h2>
+                    <p>
+                        اگر به حیوانات علاقه دارید و دوست دارید در محیطی
+                        دوستانه و پویا فعالیت کنید، خوشحال می‌شویم بیشتر
+                        با شما آشنا شویم. ما از ایده‌های تازه و افراد
+                        مسئولیت‌پذیر استقبال می‌کنیم.
+                    </p>
+                    <a href="#contact" class="about-action">
+                        ارتباط با ما
+                        <i class="bi bi-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- همکاری با ما -->
+        <section class="about-section" id="cooperation">
+            <div class="about-feature cooperation-feature">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-handshake"></i>
+                </div>
+
+                <div class="feature-content">
+                    <span class="feature-label">همکاری با ما</span>
+                    <h2>برای همکاری آماده‌ایم!</h2>
+                    <p>
+                        اگر در زمینه محصولات حیوانات خانگی، خدمات دامپزشکی،
+                        مراقبت و آموزش فعالیت می‌کنید، می‌توانیم فرصت‌های
+                        همکاری مشترک را بررسی کنیم. هدف ما ایجاد ارتباط‌های
+                        مفید و بلندمدت است.
+                    </p>
+                    <a href="#contact" class="about-action">
+                        پیشنهاد همکاری
+                        <i class="bi bi-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- نقشه -->
+        <section class="about-section map-section">
+            <div class="about-section-title">
+                <span>موقعیت ما</span>
+                <h2>ما را روی نقشه پیدا کنید</h2>
+                <p>
+                    برای مشاهده نتایج جست‌وجوی Pet World می‌توانید از نقشه زیر استفاده کنید.
+                </p>
+            </div>
+
+            <div class="about-map">
+                <iframe title="موقعیت دانشگاه ولیعصر در کیان‌شهر تهران"
+                    src="https://www.google.com/maps?q=آموزشکده%20فنی%20دختران%20ولیعصر%20کیانشهر%20تهران&output=embed"
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+                </iframe>
+            </div>
+
+        </section>
+
+        <!-- ارتباط با ما -->
+        <section class="about-contact" id="contact">
+            <div>
+                <h2>با ما در ارتباط باشید</h2>
+                <p>
+                    برای پرسش، پیشنهاد، فرصت شغلی یا همکاری می‌توانید از
+                    راه‌های ارتباطی موجود در سایت با ما در تماس باشید.
+                </p>
+            </div>
+            <a href="../index.html" class="about-contact-btn">
+                بازگشت به صفحه اصلی
+                <i class="bi bi-arrow-left"></i>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- بنر پشتیبانی -->
+    <div class="footer-help text-white text-center py-3 ps-5 my-2 rounded-4 banner">
+        <div class="row">
+            <div class="col-6 col-md-3 mb-2 px-3">
+                کارشناسان ما به‌صورت ۲۴ ساعته در دسترس هستند:
+            </div>
+            <div class="col-6 col-md-3 px-3 my-3">
+                <i class="fa fa-phone"></i> ۱-۸۰۰-۶۷۲-۴۳۹۹
+            </div>
+            <div class="col-6 col-md-3 m-auto px-3">
+                <i class="fa fa-comments"></i> گفت‌وگوی آنلاین
+            </div>
+            <div class="col-6 col-md-3 mb-2 m-auto">
+                <a class="btn btn-light text-purple font-weight-bold rounded-pill me-sm-5 px-3" href="#top">
+                    <i class="fa fa-arrow-up"></i> بازگشت به بالا
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- فوتر -->
+    <footer class="text-white pt-5 mb-1">
+        <div class="container">
+            <div class="row text-center text-md-start d-flex flex-wrap w-100 m-0 p-0">
+
+                <div class="d-flex flex-wrap col-12 col-md-6">
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <h5 class="fw-bold about">درباره ما</h5>
+                        <ul class="list-unstyled">
+                            <li><a class="footer-link" href="about.html#company">اطلاعات شرکت</a></li>
+                            <li><a class="footer-link" href="about.html#careers">فرصت‌های شغلی</a></li>
+                            <li><a class="footer-link" href="about.html#cooperation">همکاری با ما</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <h5 class="fw-bold about">خدمات</h5>
+                        <ul class="list-unstyled">
+                            <li><a class="footer-link" href="services.html">خدمات ما</a></li>
+                            <li><a class="footer-link" href="shop.html">فروشگاه</a></li>
+                            <li><a class="footer-link" href="doctor.html">دامپزشکان</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap col-12 col-md-6">
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <h5 class="fw-bold about">اپلیکیشن ما</h5>
+                        <div class="app">
+                            <img alt="App Store" class="img-fluid mb-2 rounded shadow-sm"
+                                src="../assets/pic/apple-store-badge.jpg">
+                            <img alt="Google Play" class="img-fluid rounded shadow-sm"
+                                src="../assets/pic/google_play_web_generic.png">
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <h5 class="fw-bold about">ما را دنبال کنید</h5>
+                        <div class="d-flex justify-content-center justify-content-md-start gap-2 mt-2">
+                            <img alt="Facebook" class="social-icon" src="../assets/pic/facebook_.png">
+                            <img alt="WhatsApp" class="social-icon" src="../assets/pic/whatsapp.png">
+                            <img alt="Instagram" class="social-icon" src="../assets/pic/instagram.png">
+                            <img alt="Telegram" class="social-icon" src="../assets/pic/telegram (1).png">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-light">
+
+            <div class="row text-center">
+                <div class="col pb-2">
+                    <small class="about">© تمامی حقوق برای پت‌شاپ محفوظ است - ۱۴۰۴</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../index.js"></script>
+    <script src="about.js"></script>
+
+</body>
+
+</html>

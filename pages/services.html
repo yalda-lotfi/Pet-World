@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>خدمات پت‌ورلد</title>
+
+
+
+
+    <link href="../index.css" rel="stylesheet" />
+    <link href="../bootstrap/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="services.css" rel="stylesheet" />
+    <link href="../assets/pic/patoo-logo-header.webp" rel="icon" />
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navv">
+        <div class="container">
+            <button class="navbar-toggler" data-bs-target="#offcanvasNavbar" data-bs-toggle="offcanvas" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="d-flex pet">
+                <a href="../index.html"><img alt="pet world" class="img"
+                        src="../assets/pic/patoo-logo-header.webp" /></a>
+                <a class="navbar-brand m-4 nv" href="../index.html">دنیایی برای پت ها</a>
+            </div>
+            <div class="search-icons">
+                <div class="input-group inpt">
+                    <input class="form-control" id="inpt" placeholder="به دنبال چه چیزی هستید؟" type="text" />
+                    <button class="btn btn-light batn" id="btn"><i class="bi bi-search"></i></button>
+                </div>
+                <div class="home-search-suggestions" hidden="" id="homeSearchSuggestions" role="listbox"></div>
+                <div class="d-flex">
+                    <a class="icons" href="login.html"><i class="bi bi-person-fill"></i></a>
+                    <a class="icons" href="#"><i class="bi bi-cart3"></i></a>
+                </div>
+            </div>
+            <img alt="dark-mood" class="dark_mood" id="moons" onclick="change_theme()"
+                src="../assets/pic/moon_fill.png" />
+        </div>
+    </nav>
+    <div class="offcanvas offcanvas-start" id="offcanvasNavbar">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">منو</h5>
+            <button class="btn-close" data-bs-dismiss="offcanvas" type="button"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link text-black" href="../index.html"><i class="fa"
+                            style="font-size:24px"></i>صفحه اصلی</a></li>
+                <li class="nav-item"><a class="nav-link text-black" href="doctor.html"><i class="fa"
+                            style="font-size:24px"></i>دکتر ها</a></li>
+                <li class="nav-item"><a class="nav-link text-black" href="services.html"><i class="fa"
+                            style="font-size:24px"></i>خدمات</a></li>
+                <li class="nav-item"><a class="nav-link text-black" href="shop.html"><i class="fa"
+                            style="font-size:24px"></i>فروشگاه</a></li>
+            </ul>
+        </div>
+        <div class="offcanvas-body">
+            <h3 class="text-black"> <i class="bi bi-headset"></i>چت پشتیبانی</h3>
+            <div class="position-relative">
+                <input class="form-control" id="" name="" placeholder="ارتباط با پشتیبان..." type="text" />
+                <button class="btn position-absolute end-0 iii"><i class="bi bi-send"></i>ارسال</button>
+            </div>
+            <div class="mt-5 d-flex justify-content-around">
+                <h3 class="ii d-block bi bi-telegram text-primary"></h3>
+                <h3 class="ii d-block bi bi-instagram text-danger"></h3>
+                <h3 class="ii d-block bi bi-whatsapp text-success"></h3>
+            </div>
+        </div>
+        <img alt="dark-mood" class="dark_mood-cn" id="moon" onclick="change_theme()"
+            src="../assets/pic/moon_fill.png" />
+    </div>
+    <div class="menu_desktop">
+        <div>
+            <ul class="d-flex justify-content-around list-unstyled">
+                <li><a class="menu_a" href="../index.html">صفحه اصلی</a></li>
+                <li><a class="menu_a" href="doctor.html">دکتر ها</a></li>
+                <li><a aria-current="page" class="menu_a" href="services.html">خدمات</a></li>
+                <li><a class="menu_a" href="shop.html">فروشگاه</a></li>
+            </ul>
+        </div>
+    </div>
+    
+<header class="hero">
+    <div class="hero-banner">
+
+        <img
+            src="../assets/pic/service.png"
+            alt="خدمات و محصولات پت ورلد برای سگ‌ها و گربه‌ها"
+            class="hero-banner-img"
+        >
+
+        <div class="hero-banner-content">
+            <span class="eyebrow">
+                <i class="bi bi-stars"></i>
+                مراقبت از دوست‌های کوچکمان
+            </span>
+
+            <h1>خدمات <span>پت‌ورلد</span></h1>
+
+            <p>
+                از چکاپ و پیشگیری تا آزمایش‌ها و مراقبت‌های تخصصی؛
+                با خدمات متنوع پت‌ورلد بیشتر آشنا شوید.
+            </p>
+
+            <a class="pet-btn" href="doctor.html">
+                آشنایی با دکترها
+                <i class="bi bi-arrow-left"></i>
+            </a>
+        </div>
+
+    </div>
+</header>
+
+    <main class="container section-space">
+        <div class="section-heading"><span>خدمات ما</span>
+            <h2>چطور می‌توانیم کمک کنیم؟</h2>
+            <p>همان خدمات بخش «بخشی از خدمات ما» در صفحه‌ی اصلی، اینجا با توضیح بیشتر آمده‌اند.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <article class="service-card">
+                    <div class="service-picture"><img alt="دندانپزشکی حیوانات خانگی" loading="lazy"
+                            src="../assets/pic/Dental-Care1.jpg" /></div>
+                    <div class="service-body"><span class="num">۰۱</span>
+                        <h3>دندانپزشکی</h3>
+                        <p>آشنایی با مراقبت از دندان و لثه، بهداشت دهان و پیشگیری از مشکلات رایج دندانی.</p>
+                        <div class="service-label"><i class="bi bi-check-circle"></i> مراقبت از دهان و دندان</div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <article class="service-card">
+                    <div class="service-picture"><img alt="گیاهان و حیوانات خاص" loading="lazy"
+                            src="../assets/pic/Exotics1.jpg" /></div>
+                    <div class="service-body"><span class="num">۰۲</span>
+                        <h3>گیاهان و حیوانات</h3>
+                        <p>راهنمایی کلی درباره‌ی شرایط نگهداری و نیازهای مراقبتی حیوانات خاص و گونه‌های غیرمعمول.</p>
+                        <div class="service-label"><i class="bi bi-check-circle"></i> شناخت نیازهای ویژه</div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <article class="service-card">
+                    <div class="service-picture"><img alt="آزمایشگاه و تشخیص" loading="lazy"
+                            src="../assets/pic/In-Clinic-Diagnostics1.jpg" /></div>
+                    <div class="service-body"><span class="num">۰۳</span>
+                        <h3>آزمایشگاه</h3>
+                        <p>معرفی آزمایش‌های تشخیصی و بررسی‌های کمکی برای ارزیابی وضعیت سلامت.</p>
+                        <div class="service-label"><i class="bi bi-check-circle"></i> بررسی و تشخیص</div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <article class="service-card">
+                    <div class="service-picture"><img alt="حیوانات بزرگ‌جثه" loading="lazy"
+                            src="../assets/pic/tiger1.jpg" /></div>
+                    <div class="service-body"><span class="num">۰۴</span>
+                        <h3>حیوانات بزرگ‌جثه</h3>
+                        <p>آشنایی با اصول مراقبت و توجه به نیازهای جسمی و محیطی حیوانات بزرگ‌جثه.</p>
+                        <div class="service-label"><i class="bi bi-check-circle"></i> مراقبت متناسب با گونه</div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <article class="service-card">
+                    <div class="service-picture"><img alt="انواع عمل‌ها" loading="lazy"
+                            src="../assets/pic/hand-verband.jpg" /></div>
+                    <div class="service-body"><span class="num">۰۵</span>
+                        <h3>انواع عمل‌ها</h3>
+                        <p>آشنایی کلی با جراحی‌های دامپزشکی و اهمیت مراقبت‌های قبل و بعد از عمل طبق نظر دامپزشک.</p>
+                        <div class="service-label"><i class="bi bi-check-circle"></i> مراقبت تخصصی</div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <article class="service-card">
+                    <div class="service-picture"><img alt="سلامت و پیشگیری" loading="lazy"
+                            src="../assets/pic/Wellness1.jpg" /></div>
+                    <div class="service-body"><span class="num">۰۶</span>
+                        <h3>سلامت و پیشگیری</h3>
+                        <p>چکاپ دوره‌ای، آشنایی با واکسیناسیون و نکته‌های پیشگیرانه برای حفظ سلامت حیوانات.</p>
+                        <div class="service-label"><i class="bi bi-check-circle"></i> پیشگیری و چکاپ</div>
+                    </div>
+                </article>
+            </div>
+        </div>
+        <section class="cta">
+            <div><i class="bi bi-person-hearts"></i>
+                <div>
+                    <h2>با تیم دامپزشکی آشنا شوید</h2>
+                    <p>برای دیدن معرفی دکترهای نمونه‌ی پت‌ورلد به صفحه‌ی دکترها بروید.</p>
+                </div>
+            </div><a class="pet-btn" href="doctors.html">مشاهده دکترها <i class="bi bi-arrow-left"></i></a>
+        </section>
+
+        <!-- ================= FAQ ================= -->
+        <section class="extra-section" id="faq">
+            <div class="section-heading">
+                <span>پاسخ سوالات شما</span>
+                <h2>پرسش‌های متداول</h2>
+                <p>پاسخ برخی از سوالات رایج کاربران پت‌ورلد</p>
+            </div>
+
+            <div class="faq-container">
+
+                <div class="accordion" id="petFaq">
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#faqOne">
+                                چطور از پت‌شاپ خرید کنیم؟
+                            </button>
+                        </h2>
+                        <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#petFaq">
+                            <div class="accordion-body">
+                                وارد صفحه فروشگاه شوید، محصول موردنظر خود را انتخاب کنید
+                                و آن را به سبد خرید اضافه کنید. سپس مراحل ثبت سفارش را
+                                دنبال کنید.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#faqTwo">
+                                چطور می‌توانم با دامپزشک مشورت کنم؟
+                            </button>
+                        </h2>
+                        <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#petFaq">
+                            <div class="accordion-body">
+                                از صفحه دکترها می‌توانید با دامپزشکان معرفی‌شده در
+                                پت‌ورلد آشنا شوید و اطلاعات آن‌ها را مشاهده کنید.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#faqThree">
+                                آیا امکان همکاری با پت‌ورلد وجود دارد؟
+                            </button>
+                        </h2>
+                        <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#petFaq">
+                            <div class="accordion-body">
+                                بله! فروشندگان، تولیدکنندگان محصولات حیوانات خانگی
+                                و علاقه‌مندان می‌توانند درخواست همکاری خود را ثبت کنند.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#faqFour">
+                                کارت هدیه پت‌ورلد چیست؟
+                            </button>
+                        </h2>
+                        <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#petFaq">
+                            <div class="accordion-body">
+                                کارت هدیه یک هدیه جذاب برای صاحبان حیوانات خانگی است
+                                که می‌توانند از آن برای خرید محصولات موردنیاز پت خود
+                                استفاده کنند.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SELLER SECTION ================= -->
+        <section class="seller-section" id="seller">
+            <div class="seller-content">
+                <span class="seller-label">
+                    <i class="bi bi-shop"></i>
+                    فرصت همکاری
+                </span>
+
+                <h2>فروش محصولات خود در پت‌ورلد</h2>
+
+                <p>
+                    اگر فروشنده یا تولیدکننده محصولات حیوانات خانگی هستید،
+                    پت‌ورلد می‌تواند فرصتی برای معرفی محصولات و ارتباط با
+                    علاقه‌مندان به حیوانات خانگی باشد.
+                </p>
+
+                <ul>
+                    <li><i class="bi bi-check-circle-fill"></i> معرفی محصولات و برند شما</li>
+                    <li><i class="bi bi-check-circle-fill"></i> ارتباط با مشتریان علاقه‌مند</li>
+                    <li><i class="bi bi-check-circle-fill"></i> فرصت توسعه کسب‌وکار</li>
+                </ul>
+
+                <a href="about.html#cooperation" class="pet-btn">
+                    درخواست همکاری
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+            </div>
+
+            <div class="seller-icon">
+                <i class="bi bi-shop-window"></i>
+                <span><i class="bi bi-heart-fill"></i></span>
+            </div>
+        </section>
+
+
+        <!-- ================= GIFT CARD SECTION ================= -->
+       
+<section class="gift-section" id="gift">
+    <div class="gift-content">
+        <span class="seller-label">هدیه‌ای از جنس محبت</span>
+        <h2>برای دوستداران حیوانات هدیه بخر!</h2>
+        <p>مبلغ کارت رو انتخاب کن و مشخصات هدیه‌ات رو وارد کن.</p>
+
+        <div class="gift-card-preview" id="giftPreview">
+            <span>🐾 PET WORLD</span>
+            <h3>کارت هدیه پت ورلد</h3>
+            <strong id="previewAmount">۵۰۰,۰۰۰ تومان</strong>
+            <p>تقدیم به: <span id="previewReceiver">دوست عزیزم</span></p>
+            <small id="previewMessage">با آرزوی لحظاتی شاد برای تو و کوچولوت ❤️</small>
+        </div>
+
+        <form id="giftForm" class="feature-form">
+            <div class="form-grid">
+                <div class="form-full">
+                    <label for="giftAmount">مبلغ کارت هدیه</label>
+                    <select id="giftAmount" name="giftAmount" required>
+                        <option value="500000">۵۰۰ هزار تومان</option>
+                        <option value="1000000">۱ میلیون تومان</option>
+                        <option value="2000000">۲ میلیون تومان</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="giftSender">نام فرستنده</label>
+                    <input id="giftSender" name="giftSender" type="text"
+                           placeholder="نام شما" required>
+                </div>
+                <div>
+                    <label for="giftReceiver">نام دریافت‌کننده</label>
+                    <input id="giftReceiver" name="giftReceiver" type="text"
+                           placeholder="نام دوستت" required>
+                </div>
+                <div class="form-full">
+                    <label for="giftMessage">پیام تبریک</label>
+                    <textarea id="giftMessage" name="giftMessage" rows="3"
+                              maxlength="150"
+                              placeholder="یک پیام قشنگ بنویس..."></textarea>
+                </div>
+            </div>
+            <button type="submit" class="feature-submit">ثبت کارت هدیه</button>
+            <p id="giftStatus" class="form-message" aria-live="polite"></p>
+        </form>
+        
+    </div>
+</section>
+
+
+    </main>
+    <div class="footer-help text-white text-center py-3 ps-5 my-2 rounded-4 banner">
+        <div class="row">
+            <div class="col-6 col-md-3 mb-2 px-3">
+                کارشناسان ما به‌صورت ۲۴ ساعته در دسترس هستند:
+            </div>
+            <div class="col-6 col-md-3 px-3 my-3">
+                <i class="fa fa-phone"></i> ۱-۸۰۰-۶۷۲-۴۳۹۹
+            </div>
+            <div class="col-6 col-md-3 m-auto px-3">
+                <i class="fa fa-comments"></i> گفت‌وگوی آنلاین
+            </div>
+            <div class="col-6 col-md-3 mb-2 m-auto">
+                <a class="btn btn-light text-purple font-weight-bold rounded-pill me-sm-5 px-3" href="#top">
+                    <i class="fa fa-arrow-up"></i> بازگشت به بالا
+                </a>
+            </div>
+        </div>
+    </div>
+    <footer class="text-white pt-5 mb-1">
+        <div class="container">
+            <div class="row text-center text-md-start d-flex flex-wrap w-100 m-0 p-0">
+                <div class="d-flex flex-wrap col-12 col-md-6">
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <a href="../pages/about.html" class="footer-link">
+                            <h5 class="fw-bold about">درباره ما</h5>
+                        </a>
+                        <ul class="list-unstyled">
+                            <li><a class="footer-link" href="../pages/about.html#company">اطلاعات شرکت</a></li>
+                            <li><a class="footer-link" href="../pages/about.html#careers">فرصت‌های شغلی</a></li>
+                            <li><a class="footer-link" href="../pages/about.html#cooperation">همکاری با ما</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <a href="../pages/services.html" class="footer-link">
+                            <h5 class="fw-bold about">خدمات</h5>
+                        </a>
+                        <ul class="list-unstyled">
+                            <li>
+                                <a class="footer-link" href="#faq">پرسش‌های متداول</a>
+                            </li>
+                            <li>
+                                <a class="footer-link" href="#seller">فروش در پت‌شاپ</a>
+                            </li>
+                            <li>
+                                <a class="footer-link" href="#gift">کارت هدیه</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap col-12 col-md-6">
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <h5 class="fw-bold about">اپلیکیشن ما</h5>
+                        <div class="app">
+                            <img alt="App Store" class="img-fluid mb-2 rounded shadow-sm"
+                                src="../assets/pic/apple-store-badge.jpg" />
+                            <img alt="Google Play" class="img-fluid rounded shadow-sm"
+                                src="../assets/pic/google_play_web_generic.png" />
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <h5 class="fw-bold about">ما را دنبال کنید</h5>
+                        <div class="d-flex justify-content-center justify-content-md-start gap-2 mt-2">
+                            <img alt="Facebook" class="social-icon" src="../assets/pic/facebook_.png" />
+                            <img alt="YouTube" class="social-icon" src="../assets/pic/whatsapp.png" />
+                            <img alt="Instagram" class="social-icon" src="../assets/pic/instagram.png" />
+                            <img alt="TikTok" class="social-icon" src="../assets/pic/telegram (1).png" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-light" />
+            <div class="row text-center">
+                <div class="col pb-2">
+                    <small class="about">© تمامی حقوق برای پت‌شاپ محفوظ است - ۱۴۰۴</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../index.js"></script>
+    <script src="services.js"></script>
+</body>
+
+</html>

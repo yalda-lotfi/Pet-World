@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تکمیل سفارش | Pet World</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="../bootstrap/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="checkout.css">
+  <link rel="icon" href="../assets/pic/patoo-logo-header.webp" type="image/x-icon">
+</head>
+
+<body id="top">
+  <nav class="navbar navbar-expand-lg navv">
+    <div class="container">
+      <button class="navbar-toggler" data-bs-target="#offcanvasNavbar" data-bs-toggle="offcanvas" type="button">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="d-flex pet">
+        <a href="../index.html"><img alt="pet world" class="img" src="../assets/pic/patoo-logo-header.webp" /></a>
+        <a class="navbar-brand m-4 nv" href="../index.html">دنیایی برای پت ها</a>
+      </div>
+      <div class="search-icons">
+        <div class="input-group inpt">
+          <input class="form-control" id="inpt" placeholder="به دنبال چه چیزی هستید؟" type="text" />
+          <button class="btn btn-light batn" id="btn"><i class="bi bi-search"></i></button>
+        </div>
+        <div class="home-search-suggestions" hidden="" id="homeSearchSuggestions" role="listbox"></div>
+        <div class="d-flex">
+          <a class="icons" href="login.html"><i class="bi bi-person-fill"></i></a>
+          <a class="icons" href="#"><i class="bi bi-cart3"></i></a>
+        </div>
+      </div>
+      <img alt="dark-mood" class="dark_mood" id="moons" onclick="change_theme()" src="../assets/pic/moon_fill.png" />
+    </div>
+  </nav>
+  <div class="offcanvas offcanvas-start" id="offcanvasNavbar">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">منو</h5>
+      <button class="btn-close" data-bs-dismiss="offcanvas" type="button"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link text-black" href="../index.html"><i class="fa"
+              style="font-size:24px"></i>صفحه اصلی</a></li>
+        <li class="nav-item"><a class="nav-link text-black" href="doctor.html"><i class="fa"
+              style="font-size:24px"></i>دکتر ها</a></li>
+        <li class="nav-item"><a class="nav-link text-black" href="services.html"><i class="fa"
+              style="font-size:24px"></i>خدمات</a></li>
+        <li class="nav-item"><a class="nav-link text-black" href="shop.html"><i class="fa"
+              style="font-size:24px"></i>فروشگاه</a></li>
+      </ul>
+    </div>
+    <div class="offcanvas-body">
+      <h3 class="text-black"> <i class="bi bi-headset"></i>چت پشتیبانی</h3>
+      <div class="position-relative">
+        <input class="form-control" id="" name="" placeholder="ارتباط با پشتیبان..." type="text" />
+        <button class="btn position-absolute end-0 iii"><i class="bi bi-send"></i>ارسال</button>
+      </div>
+      <div class="mt-5 d-flex justify-content-around">
+        <h3 class="ii d-block bi bi-telegram text-primary"></h3>
+        <h3 class="ii d-block bi bi-instagram text-danger"></h3>
+        <h3 class="ii d-block bi bi-whatsapp text-success"></h3>
+      </div>
+    </div>
+    <img alt="dark-mood" class="dark_mood-cn" id="moon" onclick="change_theme()" src="../assets/pic/moon_fill.png" />
+  </div>
+  <div class="menu_desktop">
+    <div>
+      <ul class="d-flex justify-content-around list-unstyled">
+        <li><a class="menu_a" href="../index.html">صفحه اصلی</a></li>
+        <li><a class="menu_a" href="doctor.html">دکتر ها</a></li>
+        <li><a class="menu_a" href="services.html">خدمات</a></li>
+        <li><a class="menu_a" href="shop.html">فروشگاه</a></li>
+      </ul>
+    </div>
+  </div>
+  <main class="checkout-wrap">
+    <div class="checkout-progress"><span class="done">۱. سبد خرید</span><span class="active">۲. اطلاعات و بررسی
+        سفارش</span><span>۳. تأیید</span></div>
+    <h1>تکمیل سفارش</h1>
+    <p class="intro">اطلاعات تحویل را وارد کن و قبل از ثبت، جزئیات سفارش را بررسی کن.</p>
+    <div id="emptyCartMessage" class="notice" hidden>سبد خریدت خالیه. <a href="shop.html">برگرد به فروشگاه</a> و محصولی
+      انتخاب کن.</div>
+    <div id="checkoutContent" class="checkout-grid">
+      <section class="panel">
+        <h2>اطلاعات تحویل سفارش</h2>
+        <form id="checkoutForm" novalidate>
+          <div class="field"><label for="customerName">نام و نام خانوادگی</label><input id="customerName"
+              name="customerName" class="form-control" autocomplete="name" maxlength="100" required><small
+              class="field-error" id="nameError"></small></div>
+          <div class="field"><label for="customerPhone">شماره موبایل</label><input id="customerPhone"
+              name="customerPhone" class="form-control" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11"
+              placeholder="مثلاً 09123456789" required><small class="hint">فقط ۱۱ رقم، با ۰۹ شروع شود.</small><small
+              class="field-error" id="phoneError"></small></div>
+          <div class="field"><label for="customerAddress">آدرس کامل</label><textarea id="customerAddress"
+              name="customerAddress" class="form-control" rows="3" maxlength="500" autocomplete="street-address"
+              required></textarea><small class="field-error" id="addressError"></small></div>
+          <div class="demo-note"><strong>پرداخت آنلاین در این نسخه فعال نیست.</strong><br>ثبت سفارش برای نمایش روند خرید
+            انجام می‌شود و اطلاعات به سرور ارسال نمی‌شود.</div>
+          <button type="submit" class="btn submit-order">تأیید و ثبت سفارش آزمایشی</button>
+          <a href="shop.html" class="continue-link">ادامه خرید از فروشگاه</a>
+        </form>
+      </section>
+      <aside class="panel summary-panel">
+        <h2>خلاصه سفارش</h2>
+        <div id="orderItems"></div>
+        <div class="summary-line"><span>جمع محصولات</span><strong id="subtotal">—</strong></div>
+        <div class="summary-line"><span>هزینه ارسال</span><strong id="shipping">رایگان</strong></div>
+        <div class="summary-total"><span>مبلغ نهایی</span><strong id="grandTotal">—</strong></div>
+        <p class="small-note">مبلغ‌ها به تومان هستند. هزینه ارسال در این نسخه آزمایشی رایگان در نظر گرفته شده.</p>
+      </aside>
+    </div>
+    <section id="orderSuccess" class="panel success-panel" hidden aria-live="polite"></section>
+  </main>
+  <div class="footer-help text-white text-center py-3 ps-5 my-2 rounded-4 banner">
+    <div class="row">
+      <div class="col-6 col-md-3 mb-2 px-3">
+        کارشناسان ما به‌صورت ۲۴ ساعته در دسترس هستند:
+      </div>
+      <div class="col-6 col-md-3 px-3 my-3">
+        <i class="fa fa-phone"></i> ۱-۸۰۰-۶۷۲-۴۳۹۹
+      </div>
+      <div class="col-6 col-md-3 m-auto px-3">
+        <i class="fa fa-comments"></i> گفت‌وگوی آنلاین
+      </div>
+      <div class="col-6 col-md-3 mb-2 m-auto">
+        <a class="btn btn-light text-purple font-weight-bold rounded-pill me-sm-5 px-3" href="#top">
+          <i class="fa fa-arrow-up"></i> بازگشت به بالا
+        </a>
+      </div>
+    </div>
+  </div>
+  <footer class="text-white pt-5 mb-1">
+    <div class="container">
+      <div class="row text-center text-md-start d-flex flex-wrap w-100 m-0 p-0">
+       <div class="d-flex flex-wrap col-12 col-md-6">
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <a href="../pages/about.html" class="footer-link">
+                            <h5 class="fw-bold about">درباره ما</h5>
+                        </a>
+                        <ul class="list-unstyled">
+                            <li><a href="../pages/about.html#company" class="footer-link">اطلاعات شرکت</a></li>
+                            <li><a href="../pages/about.html#careers" class="footer-link">فرصت‌های شغلی</a></li>
+                            <li><a href="../pages/about.html#cooperation" class="footer-link">همکاری با ما</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <a href="../pages/services.html" class="footer-link">
+                            <h5 class="fw-bold about">خدمات</h5>
+                        </a>
+                        <ul class="list-unstyled">
+                            <li><a href="../pages/services.html#faq" class="footer-link">پرسش‌های متداول</a></li>
+                            <li><a href="../pages/services.html#seller" class="footer-link">فروش در پت‌شاپ</a></li>
+                            <li><a href="../pages/services.html#gift" class="footer-link">کارت هدیه</a></li>
+                        </ul>
+                    </div>
+                </div>
+        <div class="d-flex flex-wrap col-12 col-md-6">
+          <div class="col-6 col-md-6 mb-4 px-2">
+            <h5 class="fw-bold about">اپلیکیشن ما</h5>
+            <div class="app">
+              <img alt="App Store" class="img-fluid mb-2 rounded shadow-sm" src="../assets/pic/apple-store-badge.jpg" />
+              <img alt="Google Play" class="img-fluid rounded shadow-sm"
+                src="../assets/pic/google_play_web_generic.png" />
+            </div>
+          </div>
+          <div class="col-6 col-md-6 mb-4 px-2">
+            <h5 class="fw-bold about">ما را دنبال کنید</h5>
+            <div class="d-flex justify-content-center justify-content-md-start gap-2 mt-2">
+              <img alt="Facebook" class="social-icon" src="../assets/pic/facebook_.png" />
+              <img alt="YouTube" class="social-icon" src="../assets/pic/whatsapp.png" />
+              <img alt="Instagram" class="social-icon" src="../assets/pic/instagram.png" />
+              <img alt="TikTok" class="social-icon" src="../assets/pic/telegram (1).png" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="border-light" />
+      <div class="row text-center">
+        <div class="col pb-2">
+          <small class="about">© تمامی حقوق برای پت‌شاپ محفوظ است - ۱۴۰۴</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../index.js"></script>
+  <script src="checkout.js"></script>
+</body>
+
+</html>

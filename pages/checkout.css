@@ -1,0 +1,575 @@
+.checkout-wrap,
+.checkout-wrap * {
+    box-sizing: border-box
+}
+
+.checkout-wrap .continue-link {
+    color: #6f42c1;
+    text-decoration: none;
+    font-size: 14px
+}
+
+.checkout-wrap {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px 60px
+}
+
+.checkout-progress {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px
+}
+
+.checkout-progress span {
+    background: #eee9f4;
+    color: #777080;
+    border-radius: 24px;
+    padding: 9px 16px;
+    font-size: 13px
+}
+
+.checkout-progress .done {
+    background: #e4f4e9;
+    color: #287847
+}
+
+.checkout-progress .active {
+    background: #6f42c1;
+    color: #fff
+}
+
+.checkout-wrap h1 {
+    font-size: 28px;
+    margin: 0 0 9px;
+    font-weight: 700
+}
+
+.intro {
+    color: #766d7e;
+    margin-bottom: 25px
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, .85fr);
+    gap: 22px;
+    align-items: start
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #eee7f3;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(58, 33, 83, .05)
+}
+
+.checkout-wrap .panel h2 {
+    font-size: 19px;
+    margin: 0 0 22px
+}
+
+.field {
+    margin-bottom: 19px
+}
+
+.field label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px
+}
+
+.checkout-wrap .form-control {
+    border-color: #ddd3e8;
+    min-height: 45px
+}
+
+.checkout-wrap .form-control:focus {
+    border-color: #9974cb;
+    box-shadow: 0 0 0 .2rem #6f42c122
+}
+
+.hint,
+.field-error {
+    display: block;
+    font-size: 12px;
+    margin-top: 6px
+}
+
+.hint {
+    color: #847b8b
+}
+
+.field-error {
+    color: #c03950;
+    min-height: 0
+}
+
+.demo-note {
+    background: #f7f2fc;
+    border: 1px solid #e9def7;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 12px;
+    line-height: 1.9;
+    margin: 18px 0
+}
+
+.demo-note strong {
+    color: #6941a5
+}
+
+.submit-order {
+    background: #6f42c1;
+    color: #fff;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 700
+}
+
+.submit-order:hover {
+    background: #59339d;
+    color: #fff
+}
+
+.continue-link {
+    display: block;
+    text-align: center;
+    margin-top: 16px
+}
+
+.summary-panel {
+    position: sticky;
+    top: 18px
+}
+
+.checkout-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0eaf5
+}
+
+.checkout-item img {
+    width: 58px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #f7f3fa
+}
+
+.checkout-item-info {
+    min-width: 0;
+    flex: 1
+}
+
+.checkout-item-info strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px
+}
+
+.checkout-item-info small {
+    font-size: 12px;
+    color: #7e7487
+}
+
+.checkout-item-total {
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap
+}
+
+.summary-line,
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    font-size: 14px
+}
+
+.summary-total {
+    border-top: 1px solid #e9e0f1;
+    margin-top: 4px;
+    padding-top: 18px;
+    font-size: 16px
+}
+
+.summary-total strong {
+    color: #6f42c1;
+    font-size: 19px
+}
+
+.small-note {
+    font-size: 11px;
+    color: #8b8291;
+    line-height: 1.8;
+    margin: 8px 0 0
+}
+
+.checkout-wrap .notice {
+    padding: 20px;
+    background: #fff4e5;
+    border-radius: 12px;
+    margin: 20px 0
+}
+
+.checkout-wrap .notice a {
+    color: #6f42c1
+}
+
+.checkout-wrap .success-panel {
+    text-align: center;
+    margin-top: 20px
+}
+
+.checkout-wrap .success-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #e3f5e9;
+    color: #23834b;
+    display: grid;
+    place-items: center;
+    font-size: 32px
+}
+
+.checkout-wrap .success-panel h2 {
+    color: #237b49;
+    margin-bottom: 12px
+}
+
+.success-panel p {
+    line-height: 2
+}
+
+.checkout-wrap .order-number {
+    display: inline-block;
+    background: #f4effa;
+    padding: 10px 18px;
+    border-radius: 9px;
+    color: #6941a5;
+    font-weight: bold;
+    direction: ltr
+}
+
+.checkout-wrap .success-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px
+}
+
+.checkout-wrap .success-actions a {
+    padding: 10px 16px;
+    border-radius: 9px;
+    text-decoration: none
+}
+
+.checkout-wrap .primary-action {
+    background: #6f42c1;
+    color: #fff
+}
+
+.checkout-wrap .secondary-action {
+    border: 1px solid #d9cbe9;
+    color: #6f42c1
+}
+
+@media(max-width:760px) {
+    .checkout-wrap {
+        margin: 24px auto;
+        padding: 0 14px 40px
+    }
+
+    .checkout-grid {
+        grid-template-columns: 1fr
+    }
+
+    .summary-panel {
+        position: static
+    }
+
+    .checkout-wrap .panel {
+        padding: 19px
+    }
+
+    .checkout-wrap h1 {
+        font-size: 24px
+    }
+
+    .checkout-progress span {
+        font-size: 11px;
+        padding: 8px 11px
+    }
+}
+
+
+/* هماهنگی صفحه تکمیل سفارش با قالب اصلی پت‌ورلد */
+.checkout-wrap {
+    color: #30283a;
+    direction: rtl;
+}
+
+.checkout-wrap .panel {
+    background: #fff;
+    border: 1px solid #eee7f3;
+    border-radius: 18px;
+}
+
+.checkout-wrap .form-control {
+    font-family: inherit;
+}
+
+.checkout-wrap .submit-order {
+    border: 0;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.checkout-wrap .submit-order:hover {
+    transform: translateY(-1px);
+}
+
+.checkout-wrap .checkout-progress {
+    align-items: center;
+}
+
+.checkout-wrap .field-error:empty {
+    display: none;
+}
+
+.checkout-wrap [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 991.98px) {
+    .checkout-wrap {
+        margin-top: 24px;
+    }
+
+    .checkout-wrap .checkout-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .checkout-wrap .summary-panel {
+        position: static;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .checkout-wrap .panel {
+        padding: 18px;
+    }
+
+    .checkout-wrap .checkout-progress {
+        gap: 7px;
+    }
+
+    .checkout-wrap .checkout-progress span {
+        font-size: 11px;
+        padding: 8px 10px;
+    }
+
+    .checkout-wrap h1 {
+        font-size: 23px;
+    }
+
+    .checkout-wrap .checkout-item {
+        flex-wrap: wrap;
+    }
+
+    .checkout-wrap .checkout-item-total {
+        margin-right: auto;
+    }
+}
+
+
+
+/* Header and footer are shared site components; checkout styles intentionally stay inside .checkout-wrap. */
+
+
+/* ================================
+   Checkout Dark Mode - Pet World
+================================ */
+
+body.dark-mode {
+    background-color: #201a28;
+    color: #f4eafa;
+}
+
+/* متن‌های اصلی صفحه */
+body.dark-mode .checkout-wrap {
+    color: #f4eafa;
+}
+
+body.dark-mode .checkout-wrap h1,
+body.dark-mode .checkout-wrap h2,
+body.dark-mode .checkout-wrap label,
+body.dark-mode .checkout-wrap strong {
+    color: #f4eafa;
+}
+
+body.dark-mode .checkout-wrap .intro {
+    color: #c1b1cc;
+}
+
+/* مراحل سفارش */
+body.dark-mode .checkout-progress span {
+    background: #362940;
+    color: #c1b1cc;
+}
+
+body.dark-mode .checkout-progress .done {
+    background: #294638;
+    color: #a9e4bf;
+}
+
+body.dark-mode .checkout-progress .active {
+    background: #5e2d91;
+    color: #fff;
+}
+
+/* کارت‌ها */
+body.dark-mode .checkout-wrap .panel {
+    background: #2b2335;
+    border: 1px solid #594568;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+}
+
+/* فیلدهای فرم */
+body.dark-mode .checkout-wrap .form-control {
+    background-color: #211a29;
+    color: #f4eafa;
+    border: 1px solid #594568;
+}
+
+body.dark-mode .checkout-wrap .form-control::placeholder {
+    color: #c1b1cc;
+}
+
+body.dark-mode .checkout-wrap .form-control:focus {
+    background-color: #211a29;
+    color: #f4eafa;
+    border-color: #d69ade;
+    box-shadow: 0 0 0 .2rem rgba(214, 154, 222, .18);
+}
+
+/* راهنمای فیلدها */
+body.dark-mode .checkout-wrap .hint,
+body.dark-mode .checkout-wrap .small-note {
+    color: #c1b1cc;
+}
+
+body.dark-mode .checkout-wrap .field-error {
+    color: #ff8eaa;
+}
+
+/* پیام پرداخت آزمایشی */
+body.dark-mode .checkout-wrap .demo-note {
+    background: #362940;
+    border: 1px solid #594568;
+    color: #f4eafa;
+}
+
+body.dark-mode .checkout-wrap .demo-note strong {
+    color: #d69ade;
+}
+
+/* دکمه ثبت سفارش */
+body.dark-mode .checkout-wrap .submit-order {
+    background: #5e2d91;
+    color: #fff;
+}
+
+body.dark-mode .checkout-wrap .submit-order:hover {
+    background: #7541a8;
+    color: #fff;
+}
+
+/* لینک ادامه خرید */
+body.dark-mode .checkout-wrap .continue-link,
+body.dark-mode .checkout-wrap .notice a {
+    color: #d69ade;
+}
+
+/* محصولات داخل خلاصه سفارش */
+body.dark-mode .checkout-item {
+    border-bottom-color: #594568;
+}
+
+body.dark-mode .checkout-item img {
+    background: #362940;
+}
+
+body.dark-mode .checkout-item-info small {
+    color: #c1b1cc;
+}
+
+body.dark-mode .checkout-item-total {
+    color: #f4eafa;
+}
+
+/* جمع مبلغ سفارش */
+body.dark-mode .summary-line {
+    color: #e4d8eb;
+}
+
+body.dark-mode .summary-total {
+    border-top-color: #594568;
+    color: #f4eafa;
+}
+
+body.dark-mode .summary-total strong {
+    color: #d69ade;
+}
+
+/* پیام سبد خالی */
+body.dark-mode .checkout-wrap .notice {
+    background: #362940;
+    color: #f4eafa;
+    border: 1px solid #594568;
+}
+
+/* پیام موفقیت */
+body.dark-mode .checkout-wrap .success-icon {
+    background: #294638;
+    color: #a9e4bf;
+}
+
+body.dark-mode .checkout-wrap .success-panel h2 {
+    color: #a9e4bf;
+}
+
+body.dark-mode .checkout-wrap .success-panel p,
+body.dark-mode .checkout-wrap .success-panel {
+    color: #f4eafa;
+}
+
+body.dark-mode .checkout-wrap .order-number {
+    background: #362940;
+    color: #d69ade;
+}
+
+body.dark-mode .checkout-wrap .primary-action {
+    background: #5e2d91;
+    color: #fff;
+}
+
+body.dark-mode .checkout-wrap .secondary-action {
+    border-color: #594568;
+    color: #d69ade;
+}
+
+/* رنگ لینک‌ها و متن‌های فوتر */
+body.dark-mode .footer-help,
+body.dark-mode footer {
+    color: #f4eafa;
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c582e2">
+    <title>ورود و ثبت‌نام | پت‌ورلد</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="../bootstrap/css/bootstrap.rtl.min.css">
+    <link rel="icon" href="../assets/pic/patoo-logo-header.webp" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          integrity="sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <!--------------- Navbar --------------->
+    <nav class="navbar navbar-expand-lg navv">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="d-flex pet">
+                <a href="../index.html"><img class="img" src="../assets/pic/patoo-logo-header.webp" alt="pet world"></a>
+                <a class="navbar-brand m-4 nv" href="../index.html">دنیایی برای پت ها</a>
+            </div>
+            <div class="search-icons">
+                <div class="input-group inpt">
+                    <input class="form-control" id="inpt" type="text" placeholder="به دنبال چه چیزی هستید؟">
+                    <button class="btn btn-light batn" id="btn"><i class="bi bi-search"></i></button>
+                </div>
+                <div class="d-flex">
+                    <a href="login.html" class="icons"><i class="bi bi-person-fill"></i></a>
+                    <a href="#" class="icons"><i class="bi bi-cart3"></i></a>
+                </div>
+            </div>
+            <img src="../assets/pic/moon_fill.png" alt="dark-mood" class="dark_mood" id="moons" onclick="change_theme()">
+        </div>
+    </nav>
+    <!-------------------------- Offcanvas ------------------------>
+    <div class="offcanvas offcanvas-start" id="offcanvasNavbar">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">منو</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link text-black" href="../index.html"><i style="font-size:24px"
+                            class="fa">&#xf015;</i>صفحه اصلی</a></li>
+                <li class="nav-item"><a class="nav-link text-black" href="#"><i style="font-size:24px"
+                            class="fa">&#xf0f0;</i>دکتر ها</a></li>
+                <li class="nav-item"><a class="nav-link text-black" href="#"><i style="font-size:24px"
+                            class="fa">&#xf233;</i>خدمات</a></li>
+                <li class="nav-item"><a class="nav-link text-black" href="#"><i style="font-size:24px"
+                            class="fa">&#xf290;</i>فروشگاه</a></li>
+            </ul>
+
+        </div>
+        <div class="offcanvas-body">
+            <h3 class="text-black"> <i class="bi bi-headset"></i>چت پشتیبانی</h3>
+            <div class="position-relative">
+                <input class="form-control" type="text" name="" id="" placeholder="ارتباط با پشتیبان...">
+                <button class="btn position-absolute end-0 iii"><i class="bi bi-send"></i>ارسال</button>
+            </div>
+
+            <div class="mt-5 d-flex justify-content-around">
+                <h3 class="ii d-block bi bi-telegram text-primary"></h3>
+                <h3 class="ii d-block bi bi-instagram text-danger"></h3>
+                <h3 class="ii d-block bi bi-whatsapp text-success"></h3>
+            </div>
+        </div>
+        <img src="../assets/pic/moon.png" alt="dark-mood" class="dark_mood-cn" id="moon" onclick="change_theme()">
+    </div>
+
+    <!-- ----------------------------------------------------------------------------------------------------------- -->
+
+
+    <main class="auth-page">
+        <section class="auth-card" aria-labelledby="auth-title">
+            <div class="auth-brand">
+                <span class="auth-paw" aria-hidden="true">🐾</span>
+                <p class="eyebrow">به خانواده‌ی پت‌ورلد بپیوندید</p>
+                <h1 id="auth-title">ساخت حساب کاربری</h1>
+                <p class="auth-subtitle" id="auth-subtitle">برای تجربه‌ی بهتر خرید، اطلاعاتت رو وارد کن.</p>
+            </div>
+
+            <div class="auth-tabs" role="tablist" aria-label="انتخاب ورود یا ثبت‌نام">
+                <button type="button" class="auth-tab active" id="register-tab" role="tab" aria-selected="true">ثبت‌نام</button>
+                <button type="button" class="auth-tab" id="login-tab" role="tab" aria-selected="false">ورود</button>
+            </div>
+
+            <div class="demo-notice" role="note">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                این نسخه نمایشی است؛ برای حساب واقعی و ورود امن، اتصال به سرویس احراز هویت لازم است.
+            </div>
+
+            <form id="auth-form" novalidate>
+                <div class="field-row" id="name-fields">
+                    <div class="field">
+                        <label for="txt_name">نام</label>
+                        <div class="input-wrap">
+                            <i class="fa fa-user-o" aria-hidden="true"></i>
+                            <input id="txt_name" name="given-name" type="text" autocomplete="given-name"
+                                   placeholder="مثلاً سارا" maxlength="40">
+                        </div>
+                        <small class="field-error" id="name-error"></small>
+                    </div>
+                    <div class="field">
+                        <label for="txt_lname">نام خانوادگی</label>
+                        <div class="input-wrap">
+                            <i class="fa fa-user-o" aria-hidden="true"></i>
+                            <input id="txt_lname" name="family-name" type="text" autocomplete="family-name"
+                                   placeholder="مثلاً محمدی" maxlength="50">
+                        </div>
+                        <small class="field-error" id="family-error"></small>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="txt_num">شماره موبایل</label>
+                    <div class="input-wrap">
+                        <i class="fa fa-phone" aria-hidden="true"></i>
+                        <input id="txt_num" name="tel" type="tel" inputmode="numeric" autocomplete="tel"
+                               placeholder="09xxxxxxxxx" maxlength="11" dir="ltr">
+                    </div>
+                    <small class="field-error" id="phone-error"></small>
+                </div>
+
+                <div class="field" id="password-field">
+                    <label for="txt_pass">رمز عبور</label>
+                    <div class="input-wrap">
+                        <i class="fa fa-lock" aria-hidden="true"></i>
+                        <input id="txt_pass" name="password" type="password" autocomplete="new-password"
+                               placeholder="حداقل ۸ کاراکتر" minlength="8" maxlength="64">
+                        <button class="password-toggle" type="button" data-target="txt_pass" aria-label="نمایش رمز عبور">
+                            <i class="bi bi-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="password-meter" aria-hidden="true"><span id="strength-bar"></span></div>
+                    <small id="strength-label" class="strength-label">قدرت رمز عبور</small>
+                    <small class="field-error" id="password-error"></small>
+                </div>
+
+                <div class="field" id="repeat-field">
+                    <label for="txt_repass">تکرار رمز عبور</label>
+                    <div class="input-wrap">
+                        <i class="fa fa-lock" aria-hidden="true"></i>
+                        <input id="txt_repass" name="password-confirmation" type="password" autocomplete="new-password"
+                               placeholder="رمز عبور را دوباره وارد کن" minlength="8" maxlength="64">
+                        <button class="password-toggle" type="button" data-target="txt_repass" aria-label="نمایش تکرار رمز عبور">
+                            <i class="bi bi-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <small class="field-error" id="repeat-error"></small>
+                </div>
+
+                <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+                <button id="btn_register" class="primary-btn" type="submit">
+                    <span id="submit-label">ساخت حساب نمایشی</span>
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <span id="switch-prompt">قبلاً ثبت‌نام کردی؟</span>
+                <button type="button" class="text-button" id="switch-mode">وارد شو</button>
+            </div>
+            <div class="guest-divider"><span>یا</span></div>
+            <a class="guest-btn" href="../pages/shop.html"><i class="bi bi-bag-heart" aria-hidden="true"></i> ادامه خرید بدون ورود</a>
+            <p class="privacy-note"><i class="bi bi-shield-check" aria-hidden="true"></i> رمز عبور در این نسخه ذخیره نمی‌شود.</p>
+        </section>
+    </main>
+
+    <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

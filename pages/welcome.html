@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c582e2">
+    <title>خوش آمدید | پت‌ورلد</title>
+    <link rel="stylesheet" href="welcome.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+
+<body>
+    <main class="welcome-box">
+        <div class="welcome-paw" aria-hidden="true">🐾</div>
+        <p class="welcome-kicker">خانواده‌ی پت‌ورلد</p>
+        <h1>خوش اومدی!</h1>
+        <p id="user-name" class="welcome-message">در حال بررسی اطلاعات...</p>
+        <div id="profile-details" class="profile-details">
+            <p id="user-phone"></p>
+        </div>
+        <p class="demo-caption"><i class="bi bi-info-circle" aria-hidden="true"></i> این صفحه در حالت نمایشی اجرا می‌شود
+            و ورود امن هنوز فعال نیست.</p>
+        <div class="welcome-actions">
+            <a class="btn-primary" href="../pages/shop.html"><i class="bi bi-bag-heart" aria-hidden="true"></i> رفتن به
+                فروشگاه</a>
+            <button class="btn-logout" id="logout-button" type="button"><i class="bi bi-box-arrow-right"
+                    aria-hidden="true"></i> خروج از حالت نمایشی</button>
+        </div>
+    </main>
+    <script>
+        (() => {
+            const name = localStorage.getItem("username");
+            const family = localStorage.getItem("userfamily");
+            const mobile = localStorage.getItem("usermobile");
+            const sessionActive = sessionStorage.getItem("petworldDemoSession") === "active";
+
+            const nameEl = document.getElementById("user-name");
+            const phoneEl = document.getElementById("user-phone");
+            const details = document.getElementById("profile-details");
+
+            if (sessionActive && name && family && mobile) {
+                nameEl.textContent = `سلام ${name} ${family} عزیز؛ خوشحالیم که اینجایی.`;
+                phoneEl.textContent = `شماره موبایل: ${mobile}`;
+            } else {
+                nameEl.textContent = "هنوز حساب نمایشی فعالی ندارید.";
+                phoneEl.textContent = "برای ادامه، ثبت‌نام نمایشی را انجام بده.";
+                const link = document.createElement("a");
+                link.href = "login.html";
+                link.className = "inline-link";
+                link.textContent = "رفتن به صفحه ورود و ثبت‌نام";
+                details.appendChild(link);
+                document.getElementById("logout-button").hidden = true;
+            }
+
+            document.getElementById("logout-button").addEventListener("click", () => {
+                sessionStorage.removeItem("petworldDemoSession");
+                window.location.href = "login.html";
+            });
+        })();
+    </script>
+</body>
+
+</html>

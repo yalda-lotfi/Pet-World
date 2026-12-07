@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="shop.css">
+    <link rel="stylesheet" href="../bootstrap/css/bootstrap.rtl.min.css">
+    <link rel="icon" href="../assets/pic/patoo-logo-header.webp" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        integrity="sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>فروشگاه</title>
+</head>
+
+<body>
+    <!------------ Chat Box ----------->
+    <div id="chatBox" class="chat-box shadow rounded p-3 d-none">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <p class="mb-1 fw-bold"><i class="fas fa-headset me-1"></i> چت پشتیبانی: </p>
+                <p class="mb-1">سؤالی دارید؟ تیم فنی ما آماده پاسخگویی به شماست.</p>
+            </div>
+            <button class="btn-close btn-close-white ms-2" aria-label="Close" onclick="closeChatBox()"></button>
+        </div>
+    </div>
+
+    <!------------------- Chat box mobile ----------------->
+    <div id="chatIcon" class="chat-icon d-none">
+        <i class="fa fa-commenting"></i>
+    </div>
+
+    <!--------------- Navbar --------------->
+    <nav class="navbar navbar-expand-lg navv ">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="d-flex pet">
+                <a href="../index.html"><img class="img" src="../assets/pic/patoo-logo-header.webp" alt="pet world"></a>
+                <a class="navbar-brand m-4 nv" href="../index.html">دنیایی برای پت ها</a>
+            </div>
+            <div class="search-icons">
+                <div class="input-group inpt">
+                    <input class="form-control" id="inpt" type="search" placeholder="به دنبال چه چیزی هستید؟"
+                        aria-label="جست‌وجوی محصولات">
+                    <button class="btn btn-light batn" id="btn"><i class="bi bi-search"></i></button>
+                </div>
+                <div class="d-flex">
+                    <a href="login.html" class="icons"><i class="bi bi-person-fill"></i></a>
+                    <a href="#" class="icons" data-bs-toggle="modal" data-bs-target="#exampleModal"><i
+                            class="bi bi-cart3">
+                            <span id="counter" class="badge_carrd translate-middle badge rounded-pill"
+                                style="opacity: 0;">
+                                0
+                            </span></i></a>
+                </div>
+            </div>
+            <img src="../assets/pic/moon_fill.png" alt="dark-mood" class="dark_mood" id="moons"
+                onclick="change_theme()">
+        </div>
+    </nav>
+    <!-- Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">منو</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link text-black" href="../index.html"><i style="font-size:24px"
+                            class="fa">&#xf015;</i>صفحه اصلی</a></li>
+                <li class="nav-item"><a class="nav-link text-black" href="../pages/doctor.html"><i
+                            style="font-size:24px" class="fa">&#xf0f0;</i>دکتر ها</a></li>
+                <li class="nav-item"><a class="nav-link text-black" href="../pages/services.html"><i
+                            style="font-size:24px" class="fa">&#xf233;</i>خدمات</a></li>
+                <li class="nav-item"><a class="nav-link text-black" href="shop.html"><i style="font-size:24px"
+                            class="fa">&#xf290;</i>فروشگاه</a></li>
+            </ul>
+
+        </div>
+        <div class="offcanvas-body">
+            <h3 class="text-black"> <i class="bi bi-headset"></i>چت پشتیبانی</h3>
+            <div class="position-relative">
+                <input class="form-control" type="text" name="" id="" placeholder="ارتباط با پشتیبان...">
+                <button class="btn position-absolute end-0 iii"><i class="bi bi-send"></i>ارسال</button>
+            </div>
+
+            <div class="mt-5 d-flex justify-content-around">
+                <h3 class="ii d-block bi bi-telegram text-primary"></h3>
+                <h3 class="ii d-block bi bi-instagram text-danger"></h3>
+                <h3 class="ii d-block bi bi-whatsapp text-success"></h3>
+            </div>
+        </div>
+        <img src="../assets/pic/moon_fill.png" alt="dark-mood" class="dark_mood-cn" id="moon" onclick="change_theme()">
+    </div>
+
+    <!-- ------------------------------menu desktop------------------- -->
+    <div class="menu_desktop">
+        <div>
+            <ul class="d-flex justify-content-around list-unstyled">
+                <li><a class="menu_a" href="../index.html">صفحه اصلی</a></li>
+                <li><a class="menu_a" href="../pages/doctor.html">دکتر ها</a></li>
+                <li><a class="menu_a" href="../pages/services.html">خدمات</a></li>
+                <li><a class="menu_a" href="shop.html">فروشگاه</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ----------------------------------------------------------------------------------------------------------- -->
+    <!-- timer -->
+    <div id="count">
+        <div>
+            <p>پزشکان متخصص</p>
+            <p id="doctors" class="fw-bold">0</p>
+        </div>
+        <div>
+            <p>مراجعه کننده</p>
+            <p id="costumers" class="fw-bold">0</p>
+        </div>
+        <div>
+            <p>ارسال روزانه</p>
+            <p id="shipping" class="fw-bold">0</p>
+        </div>
+        <div>
+            <p>جراحی موفق</p>
+            <p id="surgury" class="fw-bold">0</p>
+        </div>
+    </div>
+    <!-- end timer -->
+
+    <!-- cards -->
+    <div class="container my-3 py-4 asli">
+        <div class="row g-3">
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="panel-card">
+                    <div class="panel-title"><i class="fa fa-sign-in"></i> وارد اکانت خود شوید</div>
+                    <div class="panel-subtitle">برای وارد شدن کلیک کنید</div>
+                    <a href="login.html" class="btn btn-shade mt-2">ورود</a>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="panel-card">
+                    <div class="panel-title"><i class="fa fa-percent"></i> ۳۵٪ ذخیره کنید</div>
+                    <div class="panel-subtitle">دیدن تخفیف‌ها</div>
+                    <a href="#" class="btn btn-shade mt-2">تخفیف‌ها</a>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="panel-card">
+                    <div class="panel-title"><i class="fa fa-list-ul"></i> سفارش‌های اخیر</div>
+                    <div class="panel-subtitle">مشاهده تاریخچه</div>
+                    <a href="#" class="btn btn-shade mt-2">سفارش‌ها</a>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="panel-card">
+                    <div class="panel-title"><i class="fa fa-medkit"></i> داروخانه</div>
+                    <div class="panel-subtitle">همین حالا خرید کنید</div>
+                    <a href="#" class="btn btn-shade mt-2">خرید</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- ---------------------------------------------cards---------------------------------------------- -->
+    <p id="searchMessage" class="text-center my-3" role="status" aria-live="polite" hidden></p>
+    <div class="big">
+        <div class="row flex-wrap">
+            <!-- ------------------------------------------------------------ -->
+            <div class="text-center my-4">
+                <h4 class="d-inline-block">
+                    مخصوص سگ ها
+                    <i class="fa fa-hand-o-down"></i>
+                </h4>
+            </div>
+
+            <div class="d_container d-flex">
+                <div class="d_products">
+                    <div class="card">
+                        <img src="../assets/pic/dry_food.avif" class="card-img-top" alt="product">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">غذای خشک </h5>
+                            <p class="product-price" data-price="185000">185,000 تومان</p>
+                            <h6 class="text-muted mt-2">پایه هر وعده غذایی، با تردی که برای سلامت دندان عالی است.</h6>
+                            <div class="d-flex justify-content-center align-items-center gap-2 mt-3">
+                                <a href="#" class="btn btn-shop">خرید</a>
+                                <a class="text-danger" title="افزودن به علاقه‌مندی‌ها" onclick="toggleFav(this)">
+                                    <i class="fa fa-heart-o" style="font-size: 24px;"></i>
+                                </a>
+
+                                <i class="text-dark position-relative i_a" title="افزودن به سبد خرید"
+                                    onclick="addToBasket(this)">
+                                    <i class="fa" style="font-size:24px" id="basketIcon">&#xf291;</i>
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d_products">
+                    <div class="card">
+                        <img src="../assets/pic/wet_food.avif" class="card-img-top" alt="product">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">غذای خیس </h5>
+                            <p class="product-price" data-price="95000">95,000 تومان</p>
+                            <h6 class="text-muted mt-2">غذای کامل با طعم دلپذیر و بافتی که جذابیت وعده‌های غذایی را حفظ
+                                می‌کند.</h6>
+                            <div class="d-flex justify-content-center align-items-center gap-2 mt-3">
+                                <a href="#" class="btn btn-shop">خرید</a>
+                                <a class="text-danger" title="افزودن به علاقه‌مندی‌ها" onclick="toggleFav(this)">
+                                    <i class="fa fa-heart-o" style="font-size: 24px;"></i>
+                                </a>
+                                <i class="text-dark position-relative i_a" title="افزودن به سبد خرید"
+                                    onclick="addToBasket(this)">
+                                    <i class="fa" style="font-size:24px" id="basketIcon">&#xf291;</i>
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d_products">
+                    <div class="card">
+                        <img src="../assets/pic/fresh_food.avif" class="card-img-top" alt="product">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">غذاهای تازه و مکمل‌ها</h5>
+                            <p class="product-price" data-price="220000">220,000 تومان</p>
+                            <h6 class="text-muted mt-2">راهی بی‌نظیر برای تلفیق اجزای مغذی و طعمی لذت‌بخش جهت بهبود رژیم
+                                غذایی.</h6>
+                            <div class="d-flex justify-content-center align-items-center gap-2 mt-3">
+                                <a href="#" class="btn btn-shop">خرید</a>
+                                <a class="text-danger" title="افزودن به علاقه‌مندی‌ها" onclick="toggleFav(this)">
+                                    <i class="fa fa-heart-o" style="font-size: 24px;"></i>
+                                </a>
+                                <i class="text-dark position-relative i_a" title="افزودن به سبد خرید"
+                                    onclick="addToBasket(this)">
+                                    <i class="fa" style="font-size:24px" id="basketIcon">&#xf291;</i>
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d_products">
+                    <div class="card">
+                        <img src="../assets/pic/dehydrared.avif" class="card-img-top" alt="product">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">خشک شده</h5>
+                            <p class="product-price" data-price="145000">145,000 تومان</p>
+                            <h6 class="text-muted mt-2">با فرآوری کم برای حفظ ارزش‌های غذایی، تنها کافیست آب بیفزایید و
+                                از طعم آن لذت ببرید.</h6>
+                            <div class="d-flex justify-content-center align-items-center gap-2 mt-3">
+                                <a href="#" class="btn btn-shop">خرید</a>
+                                <a class="text-danger" title="افزودن به علاقه‌مندی‌ها" onclick="toggleFav(this)">
+                                    <i class="fa fa-heart-o" style="font-size: 24px;"></i>
+                                </a>
+                                <i class="text-dark position-relative i_a" title="افزودن به سبد خرید"
+                                    onclick="addToBasket(this)">
+                                    <i class="fa" style="font-size:24px" id="basketIcon">&#xf291;</i>
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ------------------------------ -->
+            <div class="text-center my-4">
+                <h4 class="d-inline-block">
+                    مخصوص گربه ها
+                    <i class="fa fa-hand-o-down"></i>
+                </h4>
+            </div>
+            <div class="d_container d-flex">
+                <div class="d_products">
+                    <div class="card">
+                        <img src="../assets/pic/cat_food_wet.avif" class="card-img-top" alt="product">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">غذای خیس </h5>
+                            <p class="product-price" data-price="110000">110,000 تومان</p>
+                            <h6 class="text-muted mt-2">غذایی با طعم دلپذیر و بافتی که جذابیت وعده‌های غذایی را حفظ
+                                می‌کند.</h6>
+                            <div class="d-flex justify-content-center align-items-center gap-2 mt-3">
+                                <a href="#" class="btn btn-shop">خرید</a>
+                                <a class="text-danger" title="افزودن به علاقه‌مندی‌ها" onclick="toggleFav(this)">
+                                    <i class="fa fa-heart-o" style="font-size: 24px;"></i>
+                                </a>
+                                <i class="text-dark position-relative i_a" title="افزودن به سبد خرید"
+                                    onclick="addToBasket(this)">
+                                    <i class="fa" style="font-size:24px" id="basketIcon">&#xf291;</i>
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d_products">
+                    <div class="card">
+                        <img src="../assets/pic/cat_food_dry.avif" class="card-img-top" alt="product">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">غذای خشک </h5>
+                            <p class="product-price" data-price="195000">195,000 تومان</p>
+                            <h6 class="text-muted mt-2">پایه هر وعده غذایی، با تردی که برای سلامت دندان عالی است.</h6>
+                            <div class="d-flex justify-content-center align-items-center gap-2 mt-3">
+                                <a href="#" class="btn btn-shop">خرید</a>
+                                <a class="text-danger" title="افزودن به علاقه‌مندی‌ها" onclick="toggleFav(this)">
+                                    <i class="fa fa-heart-o" style="font-size: 24px;"></i>
+                                </a>
+                                <i class="text-dark position-relative i_a" title="افزودن به سبد خرید"
+                                    onclick="addToBasket(this)">
+                                    <i class="fa" style="font-size:24px" id="basketIcon">&#xf291;</i>
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d_products">
+                    <div class="card">
+                        <img src="../assets/pic/khak.avif" class="card-img-top" alt="product">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">خاک گربه</h5>
+                            <p class="product-price" data-price="160000">160,000 تومان</p>
+                            <h6 class="text-muted mt-2">خاک هایی با کیفیت و قدرت جذب باور نکردنی برای راحتی گربه شما.
+                            </h6>
+                            <div class="d-flex justify-content-center align-items-center gap-2 mt-3">
+                                <a href="#" class="btn btn-shop">خرید</a>
+                                <a class="text-danger" title="افزودن به علاقه‌مندی‌ها" onclick="toggleFav(this)">
+                                    <i class="fa fa-heart-o" style="font-size: 24px;"></i>
+                                </a>
+                                <i class="text-dark position-relative i_a" title="افزودن به سبد خرید"
+                                    onclick="addToBasket(this)">
+                                    <i class="fa" style="font-size:24px" id="basketIcon">&#xf291;</i>
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d_products">
+                    <div class="card">
+                        <img src="../assets/pic/tashvighi.avif" class="card-img-top" alt="product">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">تشویقی</h5>
+                            <p class="product-price" data-price="85000">85,000 تومان</p>
+                            <h6 class="text-muted mt-2">وعده هایی خوشمزه به عنوان تشویقی برای گربه شما و تشویقش.</h6>
+                            <div class="d-flex justify-content-center align-items-center gap-2 mt-3">
+                                <a href="#" class="btn btn-shop">خرید</a>
+                                <a class="text-danger" title="افزودن به علاقه‌مندی‌ها" onclick="toggleFav(this)">
+                                    <i class="fa fa-heart-o" style="font-size: 24px;"></i>
+                                </a>
+                                <i class="text-dark position-relative i_a" title="افزودن به سبد خرید"
+                                    onclick="addToBasket(this)">
+                                    <i class="fa" style="font-size:24px" id="basketIcon">&#xf291;</i>
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center my-4">
+                <h4 class="d-inline-block">
+                    مخصوص ماهی ها
+                    <i class="fa fa-hand-o-down"></i>
+                </h4>
+            </div>
+            <div class="d_container d-flex">
+                <div class="d_products">
+                    <div class="card">
+                        <img src="../assets/pic/aquarioum.avif" class="card-img-top" alt="product">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">کیت های آکواریوم</h5>
+                            <p class="product-price" data-price="450000">450,000 تومان</p>
+                            <h6 class="text-muted mt-2">ابزار ضروری برای نگهداری آکواریوم،با تجهیزات باکیفیت جهت حفظ
+                                سلامت و شفافیت آب.</h6>
+                            <div class="d-flex justify-content-center align-items-center gap-2 mt-3">
+                                <a href="#" class="btn btn-shop">خرید</a>
+                                <a class="text-danger" title="افزودن به علاقه‌مندی‌ها" onclick="toggleFav(this)">
+                                    <i class="fa fa-heart-o" style="font-size: 24px;"></i>
+                                </a>
+                                <i class="text-dark position-relative i_a" title="افزودن به سبد خرید"
+                                    onclick="addToBasket(this)">
+                                    <i class="fa" style="font-size:24px" id="basketIcon">&#xf291;</i>
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d_products">
+                    <div class="card">
+                        <img src="../assets/pic/fish_food.avif" class="card-img-top" alt="product">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">غذا ها </h5>
+                            <p class="product-price" data-price="125000">125,000 تومان</p>
+                            <h6 class="text-muted mt-2">غذای مغذی برای ماهیان، غنی از ترکیبات ضروری جهت حفظ سلامت و
+                                انرژی آن‌ها.</h6>
+                            <div class="d-flex justify-content-center align-items-center gap-2 mt-3">
+                                <a href="#" class="btn btn-shop">خرید</a>
+                                <a class="text-danger" title="افزودن به علاقه‌مندی‌ها" onclick="toggleFav(this)">
+                                    <i class="fa fa-heart-o" style="font-size: 24px;"></i>
+                                </a>
+                                <i class="text-dark position-relative i_a" title="افزودن به سبد خرید"
+                                    onclick="addToBasket(this)">
+                                    <i class="fa" style="font-size:24px" id="basketIcon">&#xf291;</i>
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d_products">
+                    <div class="card">
+                        <img src="../assets/pic/decor.avif" class="card-img-top" alt="product">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">دکوری ها</h5>
+                            <p class="product-price" data-price="175000">175,000 تومان</p>
+                            <h6 class="text-muted mt-2">تزئینات متنوع برای آکواریوم، ایجاد محیطی جذاب و طبیعی برای
+                                ماهیان شما.</h6>
+                            <div class="d-flex justify-content-center align-items-center gap-2 mt-3">
+                                <a href="#" class="btn btn-shop">خرید</a>
+                                <a class="text-danger" title="افزودن به علاقه‌مندی‌ها" onclick="toggleFav(this)">
+                                    <i class="fa fa-heart-o" style="font-size: 24px;"></i>
+                                </a>
+                                <i class="text-dark position-relative i_a" title="افزودن به سبد خرید"
+                                    onclick="addToBasket(this)">
+                                    <i class="fa" style="font-size:24px" id="basketIcon">&#xf291;</i>
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d_products">
+                    <div class="card">
+                        <img src="../assets/pic/filters.avif" class="card-img-top" alt="product">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">فیلتر ها</h5>
+                            <p class="product-price" data-price="210000">210,000 تومان</p>
+                            <h6 class="text-muted mt-2">سیستم فیلتراسیون پیشرفته، تضمین کیفیت و شفافیت برای محیط سالم
+                                ماهیان.</h6>
+                            <div class="d-flex justify-content-center align-items-center gap-2 mt-3">
+                                <a href="#" class="btn btn-shop">خرید</a>
+                                <a class="text-danger" title="افزودن به علاقه‌مندی‌ها" onclick="toggleFav(this)">
+                                    <i class="fa fa-heart-o" style="font-size: 24px;"></i>
+                                </a>
+
+                                <i class="text-dark position-relative i_a" title="افزودن به سبد خرید"
+                                    onclick="addToBasket(this)">
+                                    <i class="fa" style="font-size:24px" id="basketIcon">&#xf291;</i>
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- -------------------------------------------------------------------------------------------- -->
+    <!-- About -->
+    <section class="about-section py-5 text-center text-md-right ">
+        <div class="container">
+            <h2 class="mb-4 section-title">درباره ما</h2>
+            <div class="row align-items-stretch div1_parent">
+                <div class="col-md-6 mb-4 mb-md-0 d-flex div1">
+                    <div class="w-100">
+                        <img src="../assets/pic/vet_care.jpg" alt="درباره ما"
+                            class="img-fluid rounded shadow-sm h-100 w-100 object-fit-cover img_about">
+                    </div>
+                </div>
+                <div class="col-md-6 d-flex">
+                    <div class="about-text p-4 rounded bg-light shadow-sm w-100">
+                        <h4 class="mb-3 text-purple">پت شاپ ما، خانه‌ای برای حیوانات شما</h4>
+                        <p class="mb-3 fif">
+                            ما با عشق به حیوانات خانگی فعالیت می‌کنیم تا خدماتی بی‌نظیر و محصولات با کیفیت ارائه دهیم.
+                            از مشاوره پزشکی گرفته تا ارسال سریع، همیشه در کنار شما و پت‌های دوست‌داشتنی‌تان هستیم.
+                        </p>
+                        <a href="#" class="btn btn_shade mt-auto">بیشتر بدانید</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!--------------------  vet chat ----------------------->
+    <div class="form-container">
+        <h2 class="form-title">راجع به پت خود به ما بگویید!</h2>
+        <h4 class="form-subtitle">نوع پت خود را انتخاب کنید</h4>
+        <p class="form-info">مشاوران ما در حال حاضر تنها برای سگ ها و گربه ها در دسترس هستند.</p>
+
+        <div class="pet-selection">
+            <div class="pet-option" data-pet="cat">🐈 گربه</div>
+            <div class="pet-option" data-pet="dog">🐕 سگ</div>
+        </div>
+
+        <form>
+            <label>نام پت شما:</label>
+            <input type="text" placeholder="مثلاً: میلو">
+
+            <label>شماره تلفن همراه:</label>
+            <input type="tel" placeholder="مثلاً: 09123456789">
+
+            <label>توضیحات مشکل شما:</label>
+            <textarea placeholder="توضیحات را وارد کنید..."></textarea>
+
+            <button type="submit" class="rounded-2">ثبت</button>
+        </form>
+    </div>
+
+    <!-- footer -->
+    <footer class="text-white pt-5 mb-1">
+        <div class="container">
+
+            <div class="row text-center text-md-start d-flex flex-wrap w-100 m-0 p-0">
+
+                <div class="d-flex flex-wrap col-12 col-md-6">
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <a href="../pages/about.html" class="footer-link">
+                            <h5 class="fw-bold about">درباره ما</h5>
+                        </a>
+                        <ul class="list-unstyled">
+                            <li><a href="../pages/about.html#company" class="footer-link">اطلاعات شرکت</a></li>
+                            <li><a href="../pages/about.html#careers" class="footer-link">فرصت‌های شغلی</a></li>
+                            <li><a href="../pages/about.html#cooperation" class="footer-link">همکاری با ما</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <a href="../pages/services.html" class="footer-link">
+                            <h5 class="fw-bold about">خدمات</h5>
+                        </a>
+                        <ul class="list-unstyled">
+                            <li><a href="../pages/services.html#faq" class="footer-link">پرسش‌های متداول</a></li>
+                            <li><a href="../pages/services.html#seller" class="footer-link">فروش در پت‌شاپ</a></li>
+                            <li><a href="../pages/services.html#gift" class="footer-link">کارت هدیه</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap col-12 col-md-6">
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <h5 class="fw-bold about">اپلیکیشن ما</h5>
+                        <div class="app">
+                            <img src="../assets/pic/apple-store-badge.jpg" alt="App Store"
+                                class="img-fluid mb-2 rounded shadow-sm">
+                            <img src="../assets/pic/google_play_web_generic.png" alt="Google Play"
+                                class="img-fluid rounded shadow-sm">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 mb-4 px-2">
+                        <h5 class="fw-bold about">ما را دنبال کنید</h5>
+                        <div class="d-flex justify-content-center justify-content-md-start gap-2 mt-2">
+                            <img src="../assets/pic/facebook_.png" alt="Facebook" class="social-icon">
+                            <img src="../assets/pic/whatsapp.png" alt="YouTube" class="social-icon">
+                            <img src="../assets/pic/instagram.png" alt="Instagram" class="social-icon">
+                            <img src="../assets/pic/telegram (1).png" alt="TikTok" class="social-icon">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-light">
+            <div class="row text-center">
+                <div class="col pb-2">
+                    <small class="about">© تمامی حقوق برای پت‌شاپ محفوظ است - ۱۴۰۴</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">لیست مورد علاقه ها و سبد خرید</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <!-- tab pane1 -->
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item">
+                            <button class="nav-link active" id="tab1-tab" data-bs-toggle="tab" data-bs-target="#tab1"
+                                type="button">سبد خرید</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tab2-tab" data-bs-toggle="tab" data-bs-target="#tab2"
+                                type="button" role="tab">مورد علاقه ها</button>
+                        </li>
+                    </ul>
+
+                    <!-- tab pane2 -->
+                    <div class="tab-content mt-3" id="myTabContent">
+                        <div class="tab-pane fade show active" id="tab1">
+                            <div id="listp"></div> <!-- js parent div -->
+                            <p id="emptybas" style="display:none">سبد خرید خالی است.</p>
+                            <div id="cartSummary" class="cart-summary" hidden>
+                                <div class="d-flex justify-content-between align-items-center mb-3"><strong>جمع
+                                        کل:</strong><strong id="cartTotal">۰ تومان</strong></div>
+                                <button type="button" class="btn btn-primary w-100" id="checkoutBtn">تکمیل
+                                    سفارش</button>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="tab2">
+                            <div id="favList"></div>
+                            <p id="emptyFav" style="display:none;">لیست علاقه‌مندی‌ها خالی است</p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">بستن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="shop.js"></script>
+</body>
+
+</html>

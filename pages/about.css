@@ -1,0 +1,672 @@
+
+/* ==============================
+   Pet World - About Page
+============================== */
+
+.about-page {
+    max-width: 1200px;
+    margin: 35px auto 60px;
+    padding: 0 22px;
+    color: #30283a;
+}
+
+/* ==============================
+   About Hero Banner
+============================== */
+
+.about-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 350px;
+    margin-bottom: 65px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #f0dafa;
+    direction: ltr;
+    box-shadow: 0 8px 25px rgba(94, 45, 145, .15);
+}
+
+.about-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+.about-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        to right,
+        rgba(250, 245, 255, .85) 0%,
+        rgba(250, 245, 255, .70) 42%,
+        rgba(250, 245, 255, .10) 78%,
+        transparent 100%
+    );
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 48%;
+    max-width: 550px;
+    margin-left: 5%;
+    padding: 35px 20px;
+    direction: rtl;
+    text-align: right;
+    color: #402451;
+}
+
+.about-hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 17px;
+    margin-bottom: 18px;
+    border-radius: 30px;
+    background: #fff;
+    color: #713b91;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.about-hero-content h1 {
+    font-size: clamp(27px, 3.5vw, 42px);
+    font-weight: 900;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    color: #402451;
+}
+
+.about-hero-content h1 span {
+    color: #914bb0;
+}
+
+.about-hero-content p {
+    max-width: 490px;
+    font-size: 15px;
+    line-height: 2.1;
+    color: #66576e;
+    margin-bottom: 22px;
+}
+
+.about-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.about-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 21px;
+    border-radius: 13px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s ease;
+}
+
+.about-hero-btn.primary {
+    background: #713b91;
+    color: #fff;
+}
+
+.about-hero-btn.secondary {
+    color: #713b91;
+    border: 1px solid #713b91;
+    background: #fff;
+}
+
+.about-hero-btn:hover {
+    transform: translateY(-4px);
+}
+
+.about-hero-btn.primary:hover {
+    background: #54266f;
+    color: #fff;
+}
+
+.about-hero-btn.secondary:hover {
+    background: #f4eafa;
+    color: #54266f;
+}
+
+/* ==============================
+   بخش‌های صفحه
+============================== */
+
+.about-section {
+    margin-top: 55px;
+    scroll-margin-top: 115px;
+}
+
+.about-section-title {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.about-section-title > span,
+.feature-label {
+    color: #8a42b9;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.about-section-title h2 {
+    font-size: 25px;
+    font-weight: bold;
+    margin: 10px 0;
+    color: inherit;
+}
+
+.about-section-title p {
+    color: #766d7e;
+    line-height: 2;
+    margin-bottom: 0;
+}
+
+/* ==============================
+   معرفی شرکت
+============================== */
+
+.about-company {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #eadcf0;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(58, 33, 83, .05);
+}
+
+.company-icon {
+    min-width: 110px;
+    width: 110px;
+    height: 110px;
+    border-radius: 25px;
+    background: #f4eafa;
+    color: #8a42b9;
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+}
+
+.about-company h3 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.about-company p {
+    color: #766d7e;
+    line-height: 2.1;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* ==============================
+   کارت‌های اطلاعات شرکت
+============================== */
+
+.about-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.about-card {
+    background: #fff;
+    border: 1px solid #eadcf0;
+    border-radius: 18px;
+    padding: 25px 22px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(58, 33, 83, .05);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(94, 45, 145, .12);
+}
+
+.about-card-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    background: #f4eafa;
+    color: #8a42b9;
+    display: grid;
+    place-items: center;
+    font-size: 29px;
+    margin: 0 auto 17px;
+}
+
+.about-card h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.about-card p {
+    color: #766d7e;
+    font-size: 13px;
+    line-height: 2.1;
+    margin: 0;
+}
+
+/* ==============================
+   فرصت شغلی و همکاری
+============================== */
+
+.about-feature {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #f8eafa, #f0d8f3);
+    border: 1px solid #ead3f0;
+}
+
+.cooperation-feature {
+    background: linear-gradient(120deg, #f3e5fb, #e9d9f5);
+}
+
+.feature-icon {
+    width: 95px;
+    height: 95px;
+    min-width: 95px;
+    border-radius: 25px;
+    background: #fff;
+    color: #8a42b9;
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+}
+
+.feature-content h2 {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 9px 0;
+}
+
+.feature-content p {
+    color: #65566e;
+    font-size: 14px;
+    line-height: 2.1;
+    margin-bottom: 15px;
+}
+
+.about-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #6f3598;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.about-action:hover {
+    color: #a066c9;
+    gap: 14px;
+}
+
+/* ==============================
+   نقشه
+============================== */
+
+.about-map {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid #eadcf0;
+    box-shadow: 0 5px 20px rgba(58, 33, 83, .08);
+    background: #f4eafa;
+}
+
+.about-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.map-caption {
+    font-size: 12px;
+    color: #847b8b;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* ==============================
+   ارتباط با ما
+============================== */
+
+.about-contact {
+    margin-top: 55px;
+    padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #aa60c8, #8a42b9);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.about-contact h2 {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.about-contact p {
+    font-size: 14px;
+    line-height: 2;
+    margin: 0;
+}
+
+.about-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    background: #fff;
+    color: #5e2d91;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.about-contact-btn:hover {
+    background: #f4eafa;
+    color: #5e2d91;
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   Dark Mode
+============================== */
+
+body.dark-mode .about-page {
+    color: #f4eafa;
+}
+
+/* بنر در حالت تاریک */
+
+body.dark-mode .about-hero {
+    background: #2b2335;
+}
+
+body.dark-mode .about-hero::after {
+    background: linear-gradient(
+        to top,
+        rgba(32, 26, 40, .65) 0%,
+        rgba(32, 26, 40, .35) 35%,
+        rgba(32, 26, 40, .10) 65%,
+        transparent 100%
+    );
+}
+
+body.dark-mode .about-hero-content h1 {
+    color: #f4eafa;
+}
+
+body.dark-mode .about-hero-content h1 span {
+    color: #d69ade;
+}
+
+body.dark-mode .about-hero-content p {
+    color: #e0d2e8;
+}
+
+body.dark-mode .about-hero-label {
+    background: #362940;
+    color: #d69ade;
+}
+
+body.dark-mode .about-hero-btn.primary {
+    background: #5e2d91;
+    color: #fff;
+}
+
+body.dark-mode .about-hero-btn.secondary {
+    background: #362940;
+    color: #f4eafa;
+    border-color: #d69ade;
+}
+
+/* سایر بخش‌ها در حالت تاریک */
+
+body.dark-mode .about-company,
+body.dark-mode .about-card {
+    background: #2b2335;
+    border-color: #594568;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .12);
+}
+
+body.dark-mode .about-company h3,
+body.dark-mode .about-card h3 {
+    color: #f4eafa;
+}
+
+body.dark-mode .about-company p,
+body.dark-mode .about-card p,
+body.dark-mode .about-section-title p {
+    color: #c1b1cc;
+}
+
+body.dark-mode .about-section-title > span,
+body.dark-mode .feature-label {
+    color: #d69ade;
+}
+
+body.dark-mode .company-icon,
+body.dark-mode .about-card-icon {
+    background: #362940;
+    color: #d69ade;
+}
+
+body.dark-mode .about-feature,
+body.dark-mode .cooperation-feature {
+    background: #2b2335;
+    border-color: #594568;
+}
+
+body.dark-mode .feature-icon {
+    background: #362940;
+    color: #d69ade;
+}
+
+body.dark-mode .feature-content h2 {
+    color: #f4eafa;
+}
+
+body.dark-mode .feature-content p {
+    color: #c1b1cc;
+}
+
+body.dark-mode .about-action {
+    color: #d69ade;
+}
+
+body.dark-mode .about-map {
+    border-color: #594568;
+    background: #2b2335;
+}
+
+body.dark-mode .map-caption {
+    color: #c1b1cc;
+}
+
+body.dark-mode .about-contact {
+    background: linear-gradient(120deg, #5e2d91, #402451);
+}
+
+/* ==============================
+   Responsive
+============================== */
+
+@media (max-width: 991px) {
+    .about-page {
+        margin-top: 25px;
+    }
+
+    .about-hero {
+        min-height: 320px;
+    }
+
+    .about-hero-content {
+        width: 55%;
+        margin-left: 3%;
+    }
+
+    .about-hero-content h1 {
+        font-size: 29px;
+    }
+
+    .about-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .about-page {
+        padding: 0 15px;
+    }
+
+    .about-hero {
+        min-height: 390px;
+        margin-bottom: 45px;
+        align-items: flex-end;
+    }
+
+    .about-hero-img {
+        object-position: 65% center;
+    }
+
+.about-hero::after {
+    background: linear-gradient(
+        to right,
+        rgba(250, 245, 255, .85) 0%,
+        rgba(250, 245, 255, .70) 42%,
+        rgba(250, 245, 255, .10) 78%,
+        transparent 100%
+    );
+}
+
+  body.dark-mode .about-hero::after {
+    background: linear-gradient(
+        to top,
+        rgba(32, 26, 40, .65) 0%,
+        rgba(32, 26, 40, .35) 35%,
+        rgba(32, 26, 40, .10) 65%,
+        transparent 100%
+    );
+}
+
+    .about-hero-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 25px 22px;
+        text-align: center;
+    }
+
+    .about-hero-content h1 {
+        font-size: 25px;
+    }
+
+    .about-hero-content p {
+        font-size: 14px;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .about-hero-buttons {
+        justify-content: center;
+    }
+
+    .about-section {
+        margin-top: 40px;
+    }
+
+    .about-section-title h2 {
+        font-size: 21px;
+    }
+
+    .about-company {
+        flex-direction: column;
+        text-align: center;
+        padding: 22px;
+    }
+
+    .about-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .about-feature {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 20px;
+    }
+
+    .feature-content h2 {
+        font-size: 20px;
+    }
+
+    .about-contact {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 20px;
+    }
+
+    .about-map {
+        height: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-hero {
+        min-height: 370px;
+        border-radius: 17px;
+    }
+
+    .about-hero-content h1 {
+        font-size: 22px;
+    }
+
+    .about-hero-btn {
+        width: 100%;
+    }
+
+    .about-company h3 {
+        font-size: 18px;
+    }
+
+    .about-company p,
+    .about-card p,
+    .feature-content p {
+        font-size: 13px;
+    }
+
+    .about-contact h2 {
+        font-size: 20px;
+    }
+
+    .about-map {
+        height: 240px;
+    }
+}
