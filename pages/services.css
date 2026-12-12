@@ -1060,3 +1060,68 @@ body.dark-mode .gift-section .gift-content {
 body.dark-mode .navbar-toggler-icon {
     filter: brightness(0) invert(1);
 }
+
+/* اصلاح عکس بنر همکاری */
+.seller-banner-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+/* جلوگیری از نمایش دوباره عکس */
+.seller-section::before {
+    display: none;
+}
+
+/* نمایش متن روی عکس */
+.seller-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* تنظیم بنر در موبایل */
+@media (max-width: 767px) {
+    .seller-section {
+        min-height: 480px;
+        padding: 30px 20px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .seller-banner-img {
+        object-position: 35% center;
+    }
+
+    .seller-content {
+        max-width: 100%;
+    }
+}
+
+/* خطاهای اعتبارسنجی کارت هدیه */
+.gift-error {
+    display: block;
+    color: #dc3545;
+    font-size: 13px;
+    margin-top: 5px;
+    min-height: 18px;
+}
+
+.feature-form .gift-invalid {
+    border: 1px solid #dc3545 !important;
+    box-shadow: 0 0 4px rgba(220, 53, 69, 0.25) !important;
+}
+
+.feature-form .gift-invalid:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15) !important;
+}
+body.dark-mode .feature-form .gift-invalid {
+    border: 1px solid #dc3545 !important;
+    box-shadow: 0 0 4px rgba(220, 53, 69, 0.25) !important;
+}

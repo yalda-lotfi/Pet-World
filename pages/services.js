@@ -65,54 +65,99 @@ document.addEventListener("DOMContentLoaded", () => {
     // Gift card preview
     const giftForm = document.getElementById("giftForm");
 
-    if (giftForm) {
-        const amount = document.getElementById("giftAmount");
-        const receiver = document.getElementById("giftReceiver");
-        const message = document.getElementById("giftMessage");
+   if (giftForm) {
+    const amount = document.getElementById("giftAmount");
+    const sender = document.getElementById("giftSender");
+    const receiver = document.getElementById("giftReceiver");
+    const message = document.getElementById("giftMessage");
 
-        function updateGiftPreview() {
-            const selectedAmount = Number(amount.value).toLocaleString("fa-IR");
-            document.getElementById("previewAmount").textContent =
-                selectedAmount + " تومان";
+    function updateGiftPreview() {
+        const selectedAmount = Number(amount.value).toLocaleString("fa-IR");
 
-            document.getElementById("previewReceiver").textContent =
-                receiver.value.trim() || "دوست عزیزم";
+        document.getElementById("previewAmount").textContent =
+            selectedAmount + " تومان";
 
-            document.getElementById("previewMessage").textContent =
-                message.value.trim() || "با آرزوی لحظاتی شاد برای تو و کوچولوت ❤️";
+        document.getElementById("previewReceiver").textContent =
+            receiver.value.trim() || "دوست عزیزم";
+
+        document.getElementById("previewMessage").textContent =
+            message.value.trim() || "با آرزوی لحظاتی شاد برای تو و کوچولوت ❤️";
+    }
+
+    [amount, receiver, message].forEach(element => {
+        element.addEventListener("input", updateGiftPreview);
+        element.addEventListener("change", updateGiftPreview);
+    });
+
+    updateGiftPreview();
+
+    function showGiftError(input, errorId, text) {
+        document.getElementById(errorId).textContent = text;
+        input.classList.toggle("gift-invalid", text !== "");
+    }
+
+    function validateGiftForm() {
+        let valid = true;
+
+        if (sender.value.trim() === "") {
+            showGiftError(sender, "giftSenderError",
+                "لطفاً نام فرستنده را وارد کنید.");
+            valid = false;
+        } else {
+            showGiftError(sender, "giftSenderError", "");
         }
 
-        [amount, receiver, message].forEach(element => {
-            element.addEventListener("input", updateGiftPreview);
-            element.addEventListener("change", updateGiftPreview);
-        });
+        if (receiver.value.trim() === "") {
+            showGiftError(receiver, "giftReceiverError",
+                "لطفاً نام دریافت‌کننده را وارد کنید.");
+            valid = false;
+        } else {
+            showGiftError(receiver, "giftReceiverError", "");
+        }
 
-        updateGiftPreview();
+        return valid;
+    }
 
-        giftForm.addEventListener("submit", event => {
-            event.preventDefault();
-
-            const gift = {
-                id: "GIFT-" + Date.now(),
-                amount: Number(amount.value),
-                sender: giftForm.elements.giftSender.value.trim(),
-                receiver: receiver.value.trim(),
-                message: message.value.trim(),
-                createdAt: new Date().toISOString()
-            };
-
-            try {
-                saveData(GIFT_KEY, gift);
-
-                document.getElementById("giftStatus").textContent =
-                    "کارت هدیه آزمایشی با موفقیت ثبت شد. کد کارت: " + gift.id;
-
-                giftForm.reset();
-                updateGiftPreview();
-            } catch {
-                document.getElementById("giftStatus").textContent =
-                    "ذخیره کارت انجام نشد. فضای ذخیره‌سازی مرورگر را بررسی کن.";
+    [sender, receiver].forEach(input => {
+        input.addEventListener("input", function () {
+            if (input.value.trim() !== "") {
+                const errorId = input.id + "Error";
+                showGiftError(input, errorId, "");
             }
         });
-    }
+    });
+
+    giftForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        document.getElementById("giftStatus").textContent = "";
+
+        if (!validateGiftForm()) {
+            return;
+        }
+
+        const gift = {
+            id: "GIFT-" + Date.now(),
+            amount: Number(amount.value),
+            sender: sender.value.trim(),
+            receiver: receiver.value.trim(),
+            message: message.value.trim(),
+            createdAt: new Date().toISOString()
+        };
+
+        try {
+            saveData(GIFT_KEY, gift);
+
+            document.getElementById("giftStatus").textContent =
+                "کارت هدیه آزمایشی با موفقیت ثبت شد. کد کارت: " + gift.id;
+
+            giftForm.reset();
+            updateGiftPreview();
+
+        } catch {
+            document.getElementById("giftStatus").textContent =
+                "ذخیره کارت انجام نشد. فضای ذخیره‌سازی مرورگر را بررسی کن.";
+        }
+    });
+}
 });
