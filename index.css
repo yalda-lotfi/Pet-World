@@ -542,13 +542,15 @@ a.category-link:hover .circle-placeholder {
 }
 
 
-/* -------------- اسلایدر نظر ها ------------- */
+
+/* -------------- اسلایدر نظرات ------------- */
 .comments {
-    background-image: url(assets/pic/animal.jpg);
+    background-image: url("assets/pic/animal.jpg");
     background-size: cover;
-    background-attachment: fixed;
-    background-position: center;
-    height: 550px;
+    background-attachment: scroll;
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: 550px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -558,7 +560,7 @@ a.category-link:hover .circle-placeholder {
 }
 
 .comment_h3 {
-    text-shadow: rgb(124, 124, 124);
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
 }
 
 .comment-text {
@@ -568,8 +570,22 @@ a.category-link:hover .circle-placeholder {
     font-weight: bold;
     padding: 1rem 2rem;
     animation: fadeIn 2s ease-in-out;
-    background-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(0, 0, 0, 0.3);
     border-radius: 50px;
+}
+
+@media (max-width: 768px) {
+    .comments {
+        background-attachment: scroll;
+        background-position: center center;
+        background-size: cover;
+        min-height: 450px;
+    }
+
+    .comment-text {
+        font-size: 1.1rem;
+        padding: 1rem;
+    }
 }
 
 /* ------------------- بنر ----------------------- */
@@ -985,4 +1001,23 @@ body.dark-mode .btn-close {
 body.dark-mode .dark_mood,
 body.dark-mode .dark_mood-cn {
     filter: brightness(0) invert(1);
+}
+/* سفید شدن آیکون منوی موبایل در حالت دارک */
+body.dark-mode .navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+
+/* خطاهای اعتبارسنجی فرم رزرو */
+.reservation-error {
+    display: block;
+    color: #dc3545;
+    font-size: 13px;
+    margin-top: 5px;
+    min-height: 18px;
+}
+
+#reservationForm .reservation-invalid {
+    border: 1px solid #dc3545 !important;
+    box-shadow: 0 0 4px rgba(220, 53, 69, 0.25);
 }

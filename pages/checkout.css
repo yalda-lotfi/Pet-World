@@ -573,3 +573,19 @@ body.dark-mode .footer-help,
 body.dark-mode footer {
     color: #f4eafa;
 }
+/* سفید شدن آیکون منوی موبایل در حالت دارک */
+body.dark-mode .navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+
+/* کادر قرمز فیلدهای دارای خطا */
+.checkout-wrap .form-control.reservation-invalid {
+    border: 1px solid #dc3545 !important;
+    box-shadow: 0 0 4px rgba(220, 53, 69, 0.25);
+}
+
+.checkout-wrap .form-control.reservation-invalid:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 .2rem rgba(220, 53, 69, 0.15);
+}

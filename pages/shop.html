@@ -86,11 +86,19 @@
                 <button class="btn position-absolute end-0 iii"><i class="bi bi-send"></i>ارسال</button>
             </div>
 
-            <div class="mt-5 d-flex justify-content-around">
-                <h3 class="ii d-block bi bi-telegram text-primary"></h3>
-                <h3 class="ii d-block bi bi-instagram text-danger"></h3>
-                <h3 class="ii d-block bi bi-whatsapp text-success"></h3>
-            </div>
+                <div class="mt-5 d-flex justify-content-around">
+    <a href="https://t.me/+HZ9gHy-UNi05YTJk">
+        <h3 class="ii d-block bi bi-telegram text-primary"></h3>
+    </a>
+
+    <a href="https://www.instagram.com/petworld.boostan?avpt=MmlpdjRmZ29jYmF0">
+        <h3 class="ii d-block bi bi-instagram text-danger"></h3>
+    </a>
+
+    <a href="https://chat.whatsapp.com/KWOs1qfSWwlGGJoOo1R8MC?s=cl&p=i&iam=2">
+        <h3 class="ii d-block bi bi-whatsapp text-success"></h3>
+    </a>
+</div>
         </div>
         <img src="../assets/pic/moon_fill.png" alt="dark-mood" class="dark_mood-cn" id="moon" onclick="change_theme()">
     </div>
@@ -471,7 +479,7 @@
                             ما با عشق به حیوانات خانگی فعالیت می‌کنیم تا خدماتی بی‌نظیر و محصولات با کیفیت ارائه دهیم.
                             از مشاوره پزشکی گرفته تا ارسال سریع، همیشه در کنار شما و پت‌های دوست‌داشتنی‌تان هستیم.
                         </p>
-                        <a href="#" class="btn btn_shade mt-auto">بیشتر بدانید</a>
+                        <a href="../pages/about.html" class="btn btn_shade mt-auto">بیشتر بدانید</a>
                     </div>
                 </div>
             </div>
@@ -491,15 +499,20 @@
             <div class="pet-option" data-pet="dog">🐕 سگ</div>
         </div>
 
-        <form>
-            <label>نام پت شما:</label>
-            <input type="text" placeholder="مثلاً: میلو">
+        <form id="vetChatForm" novalidate>
+            <label for="petName">نام پت شما:</label>
+            <input type="text" id="petName" placeholder="مثلاً: میلو">
+            <small class="vet-error" id="petNameError"></small>
 
-            <label>شماره تلفن همراه:</label>
-            <input type="tel" placeholder="مثلاً: 09123456789">
+            <label for="petPhone">شماره تلفن همراه:</label>
+            <input type="tel" id="petPhone" placeholder="مثلاً: 09123456789">
+            <small class="vet-error" id="petPhoneError"></small>
 
-            <label>توضیحات مشکل شما:</label>
-            <textarea placeholder="توضیحات را وارد کنید..."></textarea>
+            <label for="petProblem">توضیحات مشکل شما:</label>
+            <textarea id="petProblem" placeholder="توضیحات را وارد کنید..."></textarea>
+            <small class="vet-error" id="petProblemError"></small>
+
+            <small class="vet-error" id="petTypeError"></small>
 
             <button type="submit" class="rounded-2">ثبت</button>
         </form>
@@ -547,10 +560,14 @@
                     <div class="col-6 col-md-6 mb-4 px-2">
                         <h5 class="fw-bold about">ما را دنبال کنید</h5>
                         <div class="d-flex justify-content-center justify-content-md-start gap-2 mt-2">
-                            <img src="../assets/pic/facebook_.png" alt="Facebook" class="social-icon">
-                            <img src="../assets/pic/whatsapp.png" alt="YouTube" class="social-icon">
-                            <img src="../assets/pic/instagram.png" alt="Instagram" class="social-icon">
-                            <img src="../assets/pic/telegram (1).png" alt="TikTok" class="social-icon">
+                            <a href="https://www.facebook.com/"> <img src="../assets/pic/facebook_.png" alt="Facebook"
+                                    class="social-icon"></a>
+                            <a href="https://chat.whatsapp.com/KWOs1qfSWwlGGJoOo1R8MC?s=cl&p=i&iam=2"><img
+                                    src="../assets/pic/whatsapp.png" alt="YouTube" class="social-icon"></a>
+                            <a href="https://www.instagram.com/petworld.boostan?avpt=MmlpdjRmZ29jYmF0"><img
+                                    src="../assets/pic/instagram.png" alt="Instagram" class="social-icon"></a>
+                            <a href="https://t.me/+HZ9gHy-UNi05YTJk"> <img src="../assets/pic/telegram (1).png"
+                                    alt="TikTok" class="social-icon"></a>
                         </div>
                     </div>
                 </div>

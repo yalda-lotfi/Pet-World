@@ -167,3 +167,52 @@ a:focus-visible {
     border-radius: 21px;
   }
 }
+
+/* Dark Mode - Welcome Page */
+
+html.dark-mode body {
+    color: #f4eafa;
+    background: linear-gradient(135deg, #201a28, #30243b);
+}
+
+html.dark-mode .welcome-box {
+    background: #2b2335;
+    border-color: #594568;
+    box-shadow: 0 16px 45px rgba(0, 0, 0, .3);
+}
+
+html.dark-mode .welcome-paw {
+    background: #42304f;
+}
+
+html.dark-mode .welcome-kicker,
+html.dark-mode h1 {
+    color: #d69ade;
+}
+
+html.dark-mode .welcome-message {
+    color: #f4eafa;
+}
+
+html.dark-mode .profile-details {
+    background: #362940;
+    color: #e6d4ef;
+}
+
+html.dark-mode .inline-link {
+    color: #d69ade;
+}
+
+html.dark-mode .demo-caption {
+    color: #c1b1cc;
+}
+
+html.dark-mode .btn-logout {
+    background: #362940;
+    border-color: #594568;
+    color: #f4eafa;
+}
+
+html.dark-mode .btn-logout:hover {
+    background: #42304f;
+}

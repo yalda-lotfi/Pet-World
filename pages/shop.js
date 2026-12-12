@@ -402,3 +402,95 @@ document.addEventListener('click', function (event) {
         console.error('تابع addToBasket در shop.js پیدا نشد.');
     }
 });
+
+// اعتبارسنجی فرم Vet Chat
+const vetForm = document.getElementById("vetChatForm");
+
+if (vetForm) {
+    const petName = document.getElementById("petName");
+    const petPhone = document.getElementById("petPhone");
+    const petProblem = document.getElementById("petProblem");
+
+    function showVetError(input, errorId, message) {
+        document.getElementById(errorId).textContent = message;
+        input.classList.toggle("vet-invalid", message !== "");
+    }
+
+    function toEnglishDigits(value) {
+        return value.replace(/[۰-۹]/g, digit =>
+            "۰۱۲۳۴۵۶۷۸۹".indexOf(digit)
+        ).replace(/[٠-٩]/g, digit =>
+            "٠١٢٣٤٥٦٧٨٩".indexOf(digit)
+        );
+    }
+
+    vetForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        let valid = true;
+
+        // اعتبارسنجی نام پت
+        if (petName.value.trim() === "") {
+            showVetError(petName, "petNameError", "لطفاً نام پت خود را وارد کنید.");
+            valid = false;
+        } else {
+            showVetError(petName, "petNameError", "");
+        }
+
+        // اعتبارسنجی شماره تلفن
+        const phone = toEnglishDigits(petPhone.value.trim());
+
+        if (phone === "") {
+            showVetError(petPhone, "petPhoneError", "لطفاً شماره تلفن همراه را وارد کنید.");
+            valid = false;
+        } else if (!/^09\d{9}$/.test(phone)) {
+            showVetError(petPhone, "petPhoneError", "شماره تلفن باید ۱۱ رقم و با ۰۹ شروع شود.");
+            valid = false;
+        } else {
+            showVetError(petPhone, "petPhoneError", "");
+        }
+
+        // اعتبارسنجی توضیحات
+        if (petProblem.value.trim() === "") {
+            showVetError(petProblem, "petProblemError", "لطفاً مشکل پت خود را توضیح دهید.");
+            valid = false;
+        } else {
+            showVetError(petProblem, "petProblemError", "");
+        }
+
+        // اعتبارسنجی انتخاب نوع پت
+        const selectedPet = document.querySelector(".pet-option.selected");
+        const petTypeError = document.getElementById("petTypeError");
+
+        if (!selectedPet) {
+            petTypeError.textContent = "لطفاً نوع پت خود را انتخاب کنید.";
+            valid = false;
+        } else {
+            petTypeError.textContent = "";
+        }
+
+        if (valid) {
+            alert("اطلاعات با موفقیت ثبت شد.");
+            vetForm.reset();
+
+            document.querySelectorAll(".pet-option").forEach(option => {
+                option.classList.remove("selected");
+            });
+        }
+    });
+
+    // پاک شدن پیام خطا هنگام اصلاح فیلدها
+    [petName, petPhone, petProblem].forEach(input => {
+        input.addEventListener("input", function () {
+            const error = document.getElementById(input.id + "Error");
+            error.textContent = "";
+            input.classList.remove("vet-invalid");
+        });
+    });
+
+    document.querySelectorAll(".pet-option").forEach(option => {
+        option.addEventListener("click", function () {
+            document.getElementById("petTypeError").textContent = "";
+        });
+    });
+}

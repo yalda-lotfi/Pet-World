@@ -112,3 +112,104 @@ function check_num(e) {
 }
 
 
+
+/* اعتبارسنجی فارسی فرم رزرو آنلاین */
+const reservationForm = document.getElementById("reservationForm");
+
+if (reservationForm) {
+    const nameInput = document.getElementById("name");
+    const phoneInput = document.getElementById("phone");
+    const dateInput = document.getElementById("date");
+
+    function englishDigits(value) {
+        return value
+            .replace(/[۰-۹]/g, digit => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
+            .replace(/[٠-٩]/g, digit => "٠١٢٣٤٥٦٧٨٩".indexOf(digit));
+    }
+
+    function showReservationError(input, errorId, message) {
+        document.getElementById(errorId).textContent = message;
+        input.classList.toggle("reservation-invalid", message !== "");
+    }
+
+    reservationForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        let valid = true;
+
+        // اعتبارسنجی نام
+        const name = nameInput.value.trim();
+
+        if (name === "") {
+            showReservationError(
+                nameInput, "nameError",
+                "لطفاً نام و نام خانوادگی خود را وارد کنید."
+            );
+            valid = false;
+        } else if (!/^[\u0600-\u06FFa-zA-Z\s‌]+$/.test(name)) {
+            showReservationError(
+                nameInput, "nameError",
+                "لطفاً نام را فقط با حروف وارد کنید."
+            );
+            valid = false;
+        } else {
+            showReservationError(nameInput, "nameError", "");
+        }
+
+        // اعتبارسنجی شماره تلفن
+        const phone = englishDigits(phoneInput.value.trim());
+
+        if (phone === "") {
+            showReservationError(
+                phoneInput, "phoneError",
+                "لطفاً شماره تلفن همراه خود را وارد کنید."
+            );
+            valid = false;
+        } else if (!/^09\d{9}$/.test(phone)) {
+            showReservationError(
+                phoneInput, "phoneError",
+                "شماره تلفن باید ۱۱ رقم و با ۰۹ شروع شود."
+            );
+            valid = false;
+        } else {
+            showReservationError(phoneInput, "phoneError", "");
+        }
+
+        // اعتبارسنجی تاریخ و ساعت
+        if (dateInput.value === "") {
+            showReservationError(
+                dateInput, "dateError",
+                "لطفاً تاریخ و ساعت رزرو را انتخاب کنید."
+            );
+            valid = false;
+        } else if (new Date(dateInput.value) <= new Date()) {
+            showReservationError(
+                dateInput, "dateError",
+                "تاریخ رزرو باید در آینده باشد."
+            );
+            valid = false;
+        } else {
+            showReservationError(dateInput, "dateError", "");
+        }
+
+        if (valid) {
+            alert("درخواست رزرو شما با موفقیت ثبت شد.");
+            reservationForm.reset();
+        }
+    });
+
+    // پاک شدن خطا هنگام اصلاح اطلاعات
+    [nameInput, phoneInput, dateInput].forEach(input => {
+        input.addEventListener("input", function () {
+            const error = document.getElementById(input.id + "Error");
+            error.textContent = "";
+            input.classList.remove("reservation-invalid");
+        });
+    });
+
+    // پاک شدن خطای تاریخ هنگام انتخاب تاریخ
+    dateInput.addEventListener("change", function () {
+        document.getElementById("dateError").textContent = "";
+        dateInput.classList.remove("reservation-invalid");
+    });
+}

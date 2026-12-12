@@ -1056,3 +1056,7 @@ body.dark-mode .gift-section .gift-content {
         padding: 22px 18px;
     }
 }
+/* سفید شدن آیکون منوی موبایل در حالت دارک */
+body.dark-mode .navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}

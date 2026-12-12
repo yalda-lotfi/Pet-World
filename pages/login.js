@@ -140,13 +140,38 @@
         }
     });
 
-    // Retain the original theme switch affordance without brittle element-by-element styling.
-    window.change_theme = function () {
-        document.body.classList.toggle("dark-mode");
-        const dark = document.body.classList.contains("dark-mode");
-        document.querySelectorAll("#moons, #moon").forEach(img => {
-            img.src = dark ? "../assets/pic/sun.png" : "../assets/pic/moon_fill.png";
-        });
-    };
+   
+// هماهنگ‌سازی تم با سایر صفحات سایت
+const THEME_KEY = "petworld-theme";
+
+function applyTheme(isDark) {
+    document.body.classList.toggle("dark-mode", isDark);
+
+    document.querySelectorAll("#moons, #moon").forEach(img => {
+        img.src = isDark
+            ? "../assets/pic/sun.png"
+            : "../assets/pic/moon_fill.png";
+    });
+}
+
+window.change_theme = function () {
+    const isDark = !document.body.classList.contains("dark-mode");
+
+    try {
+        localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    } catch (error) {}
+
+    applyTheme(isDark);
+};
+
+// بازیابی تم ذخیره‌شده
+try {
+    applyTheme(localStorage.getItem(THEME_KEY) === "dark");
+} catch (error) {
+    applyTheme(false);
+}
+// بازیابی تم ذخیره‌شده
+applyTheme(localStorage.getItem(THEME_KEY) === "dark");
+
     setMode("register");
 })();

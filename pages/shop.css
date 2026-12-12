@@ -624,7 +624,21 @@ button:hover {
     background-color: #643ec2;
 }
 
+/*vet new etebarsanji*/
+/* اعتبارسنجی فارسی فرم Vet Chat */
+.vet-error {
+    display: block;
+    color: #dc3545;
+    font-size: 13px;
+    margin-top: 5px;
+    min-height: 18px;
+}
 
+#vetChatForm input.vet-invalid,
+#vetChatForm textarea.vet-invalid {
+    border: 1px solid #dc3545 !important;
+    box-shadow: 0 0 4px rgba(220, 53, 69, 0.25);
+}
 
 /* footer */
 footer {
@@ -799,7 +813,7 @@ footer {
     .badge_carrd {
         position: absolute;
         bottom: 20px;
-       
+
     }
 }
 
@@ -839,14 +853,55 @@ footer {
 }
 
 /* Product prices and checkout */
-.product-price { color: #6f42c1; font-weight: 700; margin: 8px 0 0; direction: rtl; }
-.cart-summary { margin-top: 18px; padding: 14px; border-radius: 12px; background: #f8f3fb; }
-.checkout-form { padding: 14px; border: 1px solid #eadcf2; border-radius: 12px; }
-.checkout-form h6 { color: #6f42c1; margin-bottom: 14px; }
-.order-result { background: #effaf1; border: 1px solid #b7e2bf; border-radius: 12px; padding: 16px; line-height: 1.9; }
-.row_product_basket .basket-item-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.row_product_basket .basket-item-price { color: #6f42c1; font-size: 12px; }
-.row_product_basket .quantity { margin-left: 0; }
+.product-price {
+    color: #6f42c1;
+    font-weight: 700;
+    margin: 8px 0 0;
+    direction: rtl;
+}
+
+.cart-summary {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #f8f3fb;
+}
+
+.checkout-form {
+    padding: 14px;
+    border: 1px solid #eadcf2;
+    border-radius: 12px;
+}
+
+.checkout-form h6 {
+    color: #6f42c1;
+    margin-bottom: 14px;
+}
+
+.order-result {
+    background: #effaf1;
+    border: 1px solid #b7e2bf;
+    border-radius: 12px;
+    padding: 16px;
+    line-height: 1.9;
+}
+
+.row_product_basket .basket-item-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.row_product_basket .basket-item-price {
+    color: #6f42c1;
+    font-size: 12px;
+}
+
+.row_product_basket .quantity {
+    margin-left: 0;
+}
 
 
 /* ----------- Dark Theme - Same as Login ----------- */
@@ -1212,10 +1267,16 @@ body.dark-mode #searchMessage {
 body.dark-mode .btn-close {
     filter: invert(1);
 }
+
 /* سفید شدن آیکون خورشید در تم تاریک فروشگاه */
 body.dark-mode .dark_mood,
 body.dark-mode .dark_mood-cn,
 body.dark-mode #moons,
 body.dark-mode #moon {
     filter: brightness(0) invert(1) !important;
+}
+
+/* سفید شدن آیکون منوی موبایل در حالت دارک */
+body.dark-mode .navbar-toggler-icon {
+    filter: brightness(0) invert(1);
 }

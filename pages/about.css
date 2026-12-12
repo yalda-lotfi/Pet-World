@@ -670,3 +670,7 @@ body.dark-mode .about-contact {
         height: 240px;
     }
 }
+/* سفید شدن آیکون منوی موبایل در حالت دارک */
+body.dark-mode .navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}

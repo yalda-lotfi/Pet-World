@@ -83,11 +83,19 @@
                 <button class="btn position-absolute end-0 iii"><i class="bi bi-send"></i>ارسال</button>
             </div>
 
-            <div class="mt-5 d-flex justify-content-around">
-                <h3 class="ii d-block bi bi-telegram text-primary"></h3>
-                <h3 class="ii d-block bi bi-instagram text-danger"></h3>
-                <h3 class="ii d-block bi bi-whatsapp text-success"></h3>
-            </div>
+               <div class="mt-5 d-flex justify-content-around">
+    <a href="https://t.me/+HZ9gHy-UNi05YTJk">
+        <h3 class="ii d-block bi bi-telegram text-primary"></h3>
+    </a>
+
+    <a href="https://www.instagram.com/petworld.boostan?avpt=MmlpdjRmZ29jYmF0">
+        <h3 class="ii d-block bi bi-instagram text-danger"></h3>
+    </a>
+
+    <a href="https://chat.whatsapp.com/KWOs1qfSWwlGGJoOo1R8MC?s=cl&p=i&iam=2">
+        <h3 class="ii d-block bi bi-whatsapp text-success"></h3>
+    </a>
+</div>
         </div>
         <img src="assets/pic/moon_fill.png" alt="dark-mood" class="dark_mood-cn" id="moon" onclick="change_theme()">
     </div>
@@ -269,24 +277,32 @@
                 <h5 class="text-center">نحوه رزرو وقت:</h5>
                 <div class="mt-4">
                     <h6>رزرو آنلاین:</h6>
-                    <form action="#" method="POST">
+
+                    <form id="reservationForm" novalidate>
                         <div class="mb-3">
                             <label for="name" class="form-label">نام و نام خانوادگی</label>
                             <input type="text" class="form-control" id="name"
-                                placeholder="نام و نام خانوادگی خود را وارد کنید" required
-                                onkeydown="check_name(event)">
+                                placeholder="نام و نام خانوادگی خود را وارد کنید">
+                            <small id="nameError" class="reservation-error"></small>
                         </div>
+
                         <div class="mb-3">
                             <label for="phone" class="form-label">شماره تلفن همراه</label>
-                            <input type="tel" class="form-control" id="phone" placeholder="شماره تلفن خود را وارد کنید"
-                                required onkeydown="check_num(event)">
+                            <input type="tel" class="form-control" id="phone" placeholder="شماره تلفن خود را وارد کنید">
+                            <small id="phoneError" class="reservation-error"></small>
                         </div>
+
                         <div class="mb-3">
                             <label for="date" class="form-label">تاریخ و ساعت رزرو</label>
-                            <input type="datetime-local" class="form-control" id="date" required>
+                            <input type="datetime-local" class="form-control" id="date">
+                            <small id="dateError" class="reservation-error"></small>
                         </div>
-                        <button type="submit" class="btn btn-purple w-100">رزرو آنلاین</button>
+
+                        <button type="submit" class="btn btn-purple w-100">
+                            رزرو آنلاین
+                        </button>
                     </form>
+
                 </div>
 
                 <div class="mt-4">
@@ -518,10 +534,10 @@
                     <div class="col-6 col-md-6 mb-4 px-2">
                         <h5 class="fw-bold about">ما را دنبال کنید</h5>
                         <div class="d-flex justify-content-center justify-content-md-start gap-2 mt-2">
-                            <img src="assets/pic/facebook_.png" alt="Facebook" class="social-icon">
-                            <img src="assets/pic/whatsapp.png" alt="YouTube" class="social-icon">
-                            <img src="assets/pic/instagram.png" alt="Instagram" class="social-icon">
-                            <img src="assets/pic/telegram (1).png" alt="TikTok" class="social-icon">
+                            <a href="https://www.facebook.com/"> <img src="assets/pic/facebook_.png" alt="Facebook" class="social-icon"></a>
+                            <a href="https://chat.whatsapp.com/KWOs1qfSWwlGGJoOo1R8MC?s=cl&p=i&iam=2"> <img src="assets/pic/whatsapp.png" alt="YouTube" class="social-icon"></a>
+                            <a href="https://www.instagram.com/petworld.boostan?avpt=MmlpdjRmZ29jYmF0"> <img src="assets/pic/instagram.png" alt="Instagram" class="social-icon"></a>
+                            <a href="https://t.me/+HZ9gHy-UNi05YTJk"> <img src="assets/pic/telegram (1).png" alt="TikTok" class="social-icon"></a>
                         </div>
                     </div>
                 </div>

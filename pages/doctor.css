@@ -743,3 +743,8 @@ body.dark-mode .hero-banner-content .pet-btn {
         font-size: 1.8rem;
     }
 }
+/* سفید شدن آیکون منوی موبایل در حالت دارک */
+body.dark-mode .navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
